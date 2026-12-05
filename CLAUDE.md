@@ -19,6 +19,13 @@ Submission deadline: **Sunday, Dec 6, 2026, 10:00 AM Eastern (9:00 AM Central)**
 - Auth settings: Site URL https://monthful.vercel.app, redirect https://monthful.vercel.app/**. **Email confirmation is OFF** for the hackathon (Supabase's free email sender only sends a few emails an hour). Turn it back on afterwards: Authentication > Sign In / Providers > Confirm email.
 - Signed out: campaigns are kept in the browser only, and the plan view says so with a "Sign in to keep it" link. Signing in saves the campaign on screen to the account.
 
+## Plan next month (reuse a brief)
+
+- "Plan next month" (planner top bar and each My campaigns card) and the "Start from a past campaign" dropdown on the brief fill in business, what you sell, audience, channels, weeks and posts per week from an earlier campaign. The goal is left blank and the start date is the day after that campaign ends.
+- A "Continuing from <campaign>" note shows on the brief, with "Start fresh instead".
+- The earlier campaign's name, big idea and post titles are sent to the AI (`previous` in the request) so the new month builds on it instead of repeating it.
+- Signed in, the dropdown lists the 25 most recent saved campaigns; signed out, it offers the campaign kept in this browser.
+
 ## Coming soon (not built)
 
 - Performance dashboard: connect TikTok, LinkedIn, Facebook and Instagram to show clicks, reach and engagement per post. Shown as "Coming soon" on the homepage and on My campaigns.
