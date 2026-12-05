@@ -10,6 +10,19 @@ Submission deadline: **Sunday, Dec 6, 2026, 10:00 AM Eastern (9:00 AM Central)**
 - Logo: a rounded calendar page holding a peach full moon (one month, full). Files: `public/logo.svg` (mark, light strokes for dark backgrounds), `public/favicon.svg` (mark on a green tile). In the pages the mark is inline SVG using `currentColor` and `--color-accent`.
 - The GitHub repo is still named `campaign-planner`.
 
+## Accounts and saved campaigns (Supabase)
+
+- Supabase project `wijuipamyksrtstaurfz` (in "rebeccajduke-byte's Org"), URL https://wijuipamyksrtstaurfz.supabase.co.
+- `public/config.js` holds the project URL and the **publishable** key (safe to be public; never put the secret key in the front end).
+- `public/account.js`: email + password sign-up, sign-in, sign-out, password reset, "My campaigns" list (open, two-step delete), autosave of the open campaign 1.2 s after each edit. Without config the account buttons stay hidden and the planner works as before.
+- Database: one table, `public.campaigns` (id, user_id, name, brief jsonb, campaign jsonb, created_at, updated_at), row level security so people only see their own rows. Setup script: `supabase-setup.sql` (already run).
+- Auth settings: Site URL https://monthful.vercel.app, redirect https://monthful.vercel.app/**. **Email confirmation is OFF** for the hackathon (Supabase's free email sender only sends a few emails an hour). Turn it back on afterwards: Authentication > Sign In / Providers > Confirm email.
+- Signed out: campaigns are kept in the browser only, and the plan view says so with a "Sign in to keep it" link. Signing in saves the campaign on screen to the account.
+
+## Coming soon (not built)
+
+- Performance dashboard: connect TikTok, LinkedIn, Facebook and Instagram to show clicks, reach and engagement per post. Shown as "Coming soon" on the homepage and on My campaigns.
+
 ## What it does
 
 A small-business owner enters a brief (business, what they sell, target audience, campaign goal, start date, duration, pieces per week, channels). The app returns an **editable marketing calendar**: every piece dated and assigned to a channel, with a content idea, ready-to-post copy, an ad script (for video formats) and a creative brief. The user can drag pieces between days, edit any field, add or delete pieces, rewrite one piece with AI, filter by channel, export to CSV and print.
