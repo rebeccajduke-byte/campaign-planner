@@ -3,7 +3,8 @@
 // Needs the GEMINI_API_KEY environment variable (free key from aistudio.google.com).
 // Without a key it answers 501 and the front end falls back to demo mode.
 
-const MODELS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.5-flash-lite"].filter(Boolean);
+// Flash-Lite first: it is the fastest, and a whole campaign is a lot of writing.
+const MODELS = [process.env.GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-3.8-flash"].filter(Boolean);
 const ENDPOINT = (model) =>
   `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
@@ -72,14 +73,19 @@ Return this JSON shape: ${ITEM_SHAPE}`;
 async function callGemini(prompt, key) {
   let lastErr;
   for (const model of MODELS) {
-    const res = await fetch(ENDPOINT(model), {
+    const send = (thinking) => fetch(ENDPOINT(model), {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.8 },
+        generationConfig: {
+          responseMimeType: "application/json", temperature: 0.8,
+          ...(thinking ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
+        },
       }),
     });
+    let res = await send(true);
+    if (res.status === 400) res = await send(false); // model does not take a thinking level
     if (res.status === 404) { lastErr = new Error(`Model ${model} not found`); continue; }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data?.error?.message || `Gemini error ${res.status}`);
