@@ -88,7 +88,7 @@
     show("loading");
     $("#loading-note").textContent = forceDemo
       ? "Building demo content from your brief."
-      : "Planning the arc, dating every piece and writing the copy. This takes about 20 seconds.";
+      : "Planning the arc, dating every piece and writing the copy. This usually takes 20 to 60 seconds.";
     let campaign;
     try {
       if (forceDemo || aiAvailable === false) throw Object.assign(new Error("demo"), { demo: true });
