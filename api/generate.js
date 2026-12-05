@@ -38,7 +38,7 @@ Channels: ${b.channels.join(", ")}
 Posts per week: about ${b.perWeek}
 
 Rules:
-- Spread about ${b.perWeek} pieces per week across the channels, on realistic days, all dates between the start date and the end of the campaign.
+- Return exactly ${b.weeks * b.perWeek} items: ${b.perWeek} per week for ${b.weeks} week(s), spread across the channels on realistic days, all dates between the start date and the end of the campaign.
 - Build a story arc: tease and awareness first, then value and proof, then a clear push toward the goal at the end.
 - Never invent statistics, testimonials, customer names, awards or prices that were not in the brief.
 - Write in plain, specific language for this audience. No hashtag walls, no emoji spam.
