@@ -1,4 +1,4 @@
-# Campaign Planner
+# Monthful
 
 Turn a business brief into an editable marketing calendar. Enter the business, audience, goal and duration; get every post dated by channel, with a content idea, ready-to-post copy, ad scripts and creative briefs. Drag pieces between days, edit anything, rewrite a single piece with AI, export to CSV.
 

@@ -1,8 +1,14 @@
-# Campaign Planner
+# Monthful (formerly Campaign Planner)
 
 Hackathon project for the Outskill AI Generalist Accelerator (EST cohort, **group 48**).
 Builder: Rebecca (working solo; teammates may be added later).
 Submission deadline: **Sunday, Dec 6, 2026, 10:00 AM Eastern (9:00 AM Central)**. One submission per group, through the hackathon portal's "Submit project" tab.
+
+## Brand
+
+- Name: **Monthful** (chosen by Rebecca on Dec 5; replaced "Campaign Planner"). Line: "A month of marketing, planned in minutes."
+- Logo: a rounded calendar page holding a peach full moon (one month, full). Files: `public/logo.svg` (mark, light strokes for dark backgrounds), `public/favicon.svg` (mark on a green tile). In the pages the mark is inline SVG using `currentColor` and `--color-accent`.
+- The GitHub repo is still named `campaign-planner`.
 
 ## What it does
 
@@ -12,11 +18,14 @@ A small-business owner enters a brief (business, what they sell, target audience
 
 | Part | File | Notes |
 | --- | --- | --- |
-| Page | `public/index.html` | All screens: brief, loading, error, plan, editor drawer |
-| Styles | `public/app.css` | Hallmark stamp at the top; imports `tokens.css` and `base.css` |
-| Design tokens | `public/tokens.css`, `public/base.css` | Written by Hallmark's scaffold (theme: Solstice). Change colours and fonts here only |
+| Homepage | `public/index.html`, `public/home.css` | Sales page explaining the product; every button goes to `app.html` |
+| Planner | `public/app.html` | All planner screens: brief, loading, error, plan, editor drawer |
+| Styles | `public/app.css` | Planner styles. Hallmark stamp at the top; imports `tokens-app.css` and `base.css` |
+| Design tokens | `public/tokens.css` (homepage), `public/tokens-app.css` (planner), `public/base.css` | Written by Hallmark's scaffold (theme: Squeeze). Same colours and fonts; the planner's type scale is smaller. Change colours and fonts here only |
+| Fonts | `public/fonts.css`, `public/fonts/` | Self-hosted Gabarito 800 and Manrope 500/700 (no Google Fonts call) |
+| Screenshots | `public/img/` | Real captures of the planner used on the homepage. Re-capture if the planner's look changes |
 | App logic | `public/app.js` | Plain JavaScript. Saves the campaign in the browser (localStorage) |
-| Demo content | `public/demo.js` | Template campaign used when no API key is set |
+| Demo content | `public/demo.js`, `public/sample.js` | Template campaign when no API key is set; `sample.js` is a hand-written campaign for the bakery example |
 | AI endpoint | `api/generate.js` | Vercel serverless function calling Google Gemini |
 | Local preview | `server.mjs` | `node server.mjs` → http://localhost:3000 |
 
@@ -30,9 +39,12 @@ A small-business owner enters a brief (business, what they sell, target audience
 
 ## Design
 
-- Built with the **Hallmark** skill (`.claude/skills/hallmark`, from github.com/nutlope/hallmark), app-screen scope, theme **Solstice** (cream paper, brown ink, Yeseva One + Archivo, one vermilion accent, gold hairlines).
-- The signature element is the calendar: weeks as ruled rows, dated pieces you drag between days.
-- Before shipping any visual change run: `node .claude/skills/hallmark/scripts/sloplint.mjs public/app.css public/index.html --genre editorial --scope app` and fix every FAIL.
+- Built with the **Hallmark** skill (`.claude/skills/hallmark`, from github.com/nutlope/hallmark).
+- Theme **Squeeze** (chosen by Rebecca over Halftone and Sticker after she found the first Solstice design too boxy and plain): rich green background, peach buttons, soft rounded tiles, Gabarito headings over Manrope, one warm-white card per page.
+- Homepage: Hallmark Narrative Workflow shape (hero with the real calendar, a big "16" figure band, 4 numbered steps as rounded tiles, one post on the warm-white card, who it's for, close, giant wordmark footer).
+- Planner always opens on a **blank brief**. "Show demo" fills the bakery example and loads the hand-written sample campaign. A saved campaign is offered with an "Open it" link, never shown automatically.
+- The signature element is the calendar: each week a rounded green tile, posts as warm-white chips you drag between days.
+- Before shipping any visual change run: `node .claude/skills/hallmark/scripts/sloplint.mjs public/app.css public/app.html --genre playful --scope app` (planner) and `node .claude/skills/hallmark/scripts/sloplint.mjs public/home.css public/index.html --genre playful` (homepage) and fix every FAIL.
 - Hallmark Floor rules that matter here: all colours and fonts through tokens; no `transition: all`; every control has `:focus-visible`; no tracked-caps labels; no invented numbers or testimonials.
 
 ## Ship it (the Day 10 pipeline: build → GitHub → Vercel)
