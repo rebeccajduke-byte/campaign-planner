@@ -100,7 +100,11 @@
 .soon__text { display: grid; gap: var(--space-md); justify-items: start; }
 .soon__tag { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-control); background: var(--color-focus); color: var(--color-card-ink); font-weight: 700; font-size: var(--text-sm); }
 .soon h2 { font-size: var(--text-section); max-width: 14ch; }
-.soon__text > p:last-child { color: var(--color-muted); font-weight: 500; font-size: var(--text-lead); max-width: 44ch; }
+.soon__text > p:not(.soon__tag) { color: var(--color-muted); font-weight: 500; font-size: var(--text-lead); max-width: 44ch; }
+.soon__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-xs); }
+.soon__actions .btn:hover { background: var(--color-paper-2); }
+.soon__signin { font-weight: 700; text-decoration-thickness: 2px; }
+.soon__signin:hover { text-decoration-color: var(--color-accent); }
 .soon__channels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
 .soon__channels li { background: var(--color-paper-3); border-radius: var(--radius-card); padding: var(--space-xl) var(--space-lg); font: var(--display-weight) var(--text-2xl)/1 var(--font-display); letter-spacing: var(--tracking-display); }
 .soon__channels li:nth-child(2) { rotate: 1.5deg; }
@@ -117,7 +121,6 @@
 .foot__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
 .foot__links a { font-weight: 700; text-decoration-thickness: 2px; }
 .foot__links a:hover { text-decoration-color: var(--color-accent); }
-.foot__note { color: var(--color-muted); font-weight: 500; font-size: var(--text-sm); }
 .foot__word { font: var(--display-weight) clamp(4.5rem, 23vw, 21rem)/0.85 var(--font-display); letter-spacing: -0.04em; white-space: nowrap; margin-top: var(--space-lg); translate: 0 0.12em; }
 
 :root { --color-card-line: color-mix(in oklab, var(--color-card-ink) 14%, var(--color-card)); }
