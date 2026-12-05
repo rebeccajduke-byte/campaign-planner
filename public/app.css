@@ -300,3 +300,10 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 }
 #view-campaigns .plan__head .lead { margin-top: var(--space-sm); }
 #view-campaigns .plan__head .actions { justify-content: flex-end; margin: 0; }
+
+/* ---------- Next month: reuse a past brief ---------- */
+.continuing { background: var(--color-card-tint); border-radius: var(--radius-control); padding: var(--space-md); margin-bottom: var(--space-lg); display: grid; gap: var(--space-xs); justify-items: start; font-weight: 500; }
+.continuing .link { color: var(--color-card-ink); }
+.reuse { padding-bottom: var(--space-md); margin-bottom: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-card-line); }
+.reuse .small { margin-top: var(--space-xs); }
+.card select { background-color: var(--color-card-field); color: var(--color-card-ink); border-color: var(--color-card-line); }

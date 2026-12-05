@@ -12,6 +12,8 @@
   let activeId = null;
   let filter = new Set();
   let lastDeleted = null;
+  let continuation = null; // summary of the campaign this one follows on from
+  let reuseRows = [];
 
   // ---------- Storage ----------
   function load() { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } }
@@ -93,7 +95,7 @@
     let campaign;
     try {
       if (forceDemo || aiAvailable === false) throw Object.assign(new Error("demo"), { demo: true });
-      const res = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "campaign", brief }) })
+      const res = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "campaign", brief, previous: continuation }) })
         .catch(() => { aiAvailable = false; throw Object.assign(new Error("demo"), { demo: true }); }); // opened as a file, no server
       if (res.status === 501 || res.status === 404 || res.status === 405) { aiAvailable = false; throw Object.assign(new Error("demo"), { demo: true }); }
       const data = await res.json().catch(() => ({}));
@@ -109,6 +111,7 @@
     }
     setMode();
     state.campaign = campaign; state.cloudId = null; save();
+    continuation = null;
     filter = new Set();
     renderPlan(); show("plan");
   }
@@ -295,6 +298,8 @@
     if (t.matches("[role=tab]")) return selectTab(t.dataset.tab);
     const a = t.dataset.action;
     if (a === "new") openBrief();
+    if (a === "fresh") openBrief();
+    if (a === "next-month") continueFrom(state.brief, state.campaign);
     if (a === "home") { fillForm(state.brief); show("brief"); }
     if (a === "resume") { renderPlan(); show("plan"); }
     if (a === "demo-example") { const ex = { ...EXAMPLE, startDate: nextMonday() }; fillForm(ex); generate(ex, true); }
@@ -361,7 +366,44 @@
 
   // ---------- Boot ----------
   // Always open on a blank brief, so nobody thinks they're stuck with old or sample content.
+  // ---------- Next month: reuse a past brief ----------
+  function campaignEnd(b, c) {
+    let end = addDays(b.startDate || nextMonday(), (b.weeks || 4) * 7);
+    for (const it of (c && c.items) || []) if (it.date >= end) end = addDays(it.date, 1);
+    return end;
+  }
+  function summarize(c) {
+    return {
+      name: c.name || "",
+      bigIdea: c.bigIdea || "",
+      titles: [...(c.items || [])].sort((a, z) => a.date.localeCompare(z.date)).map((i) => `${i.date}, ${i.channel}: ${i.title}`).slice(0, 40),
+    };
+  }
+  function continueFrom(b, c, keepSelect) {
+    if (!b) return;
+    fillForm({ ...b, goal: "", startDate: campaignEnd(b, c) });
+    continuation = c ? summarize(c) : null;
+    $("#continuing").hidden = !c;
+    if (c) $("#continuing-name").textContent = c.name || b.business;
+    if (!keepSelect) $("#f-reuse").value = "";
+    $("#form-error").hidden = true;
+    show("brief");
+    $("#brief-form").goal.focus();
+  }
+  async function loadReuse() {
+    const signedIn = window.Account && window.Account.signedIn && window.Account.signedIn();
+    let rows = [];
+    if (signedIn) rows = (await window.Account.list()) || [];
+    else if (state.campaign && state.brief) rows = [{ id: "local", name: state.campaign.name, brief: state.brief, campaign: state.campaign }];
+    reuseRows = rows;
+    $("#f-reuse").innerHTML = `<option value="">Choose a campaign</option>` + rows.map((r) =>
+      `<option value="${esc(r.id)}">${esc((r.brief && r.brief.business) || "")}: ${esc(r.name || "Untitled")}</option>`).join("");
+    $("#reuse").hidden = !rows.length;
+  }
+
   function openBrief() {
+    continuation = null;
+    $("#continuing").hidden = true;
     fillForm(null);
     $$("#brief-form [aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
     $("#form-error").hidden = true;
@@ -372,7 +414,13 @@
       $("#resume-where").textContent = state.cloudId ? "is saved to your account." : "is saved in this browser.";
     }
     show("brief");
+    loadReuse();
   }
+  $("#f-reuse").addEventListener("change", (e) => {
+    const r = reuseRows.find((x) => x.id === e.target.value);
+    if (r) continueFrom(r.brief, r.campaign, true);
+    else openBrief();
+  });
   // Used by account.js (sign-in and saved campaigns).
   window.MonthfulApp = {
     getState: () => state,
@@ -381,7 +429,7 @@
       state = { brief: rec.brief, campaign: rec.campaign, cloudId: rec.id };
       store(); filter = new Set(); renderPlan(); show("plan");
     },
-    show, openBrief, toast,
+    show, openBrief, toast, continueFrom, loadReuse,
   };
 
   openBrief();

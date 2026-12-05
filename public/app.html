@@ -17,6 +17,7 @@
       <nav class="topbar__actions" aria-label="Campaign actions">
         <button class="btn btn--quiet" data-action="export" data-needs-plan hidden>Export CSV</button>
         <button class="btn btn--quiet" data-action="print" data-needs-plan hidden>Print</button>
+        <button class="btn btn--quiet" data-action="next-month" data-needs-plan hidden>Plan next month</button>
         <button class="btn btn--quiet" data-action="new" data-needs-plan hidden>New campaign</button>
         <button class="btn btn--quiet" data-action="campaigns" data-auth="in" hidden>My campaigns</button>
         <button class="btn btn--quiet" data-action="signin" data-auth="out" hidden>Sign in</button>
@@ -46,6 +47,15 @@
 
       <form class="card brief__form" id="brief-form" novalidate>
         <h2>The brief</h2>
+        <div class="continuing" id="continuing" role="status" hidden>
+          <p>Continuing from <strong id="continuing-name"></strong>. Your business details are filled in. Add the goal for this round.</p>
+          <button type="button" class="link" data-action="fresh">Start fresh instead</button>
+        </div>
+        <div class="field reuse" id="reuse" hidden>
+          <label for="f-reuse">Start from a past campaign</label>
+          <select id="f-reuse"><option value="">Choose a campaign</option></select>
+          <p class="small">Fills in your business, audience and channels, and starts the day after that campaign ends.</p>
+        </div>
         <div class="field">
           <label for="f-business">Business name</label>
           <input id="f-business" name="business" required autocomplete="organization" placeholder="Your business name">

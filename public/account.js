@@ -81,6 +81,7 @@
         <p class="small">Updated ${fmtDate(r.updated_at, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</p>
         <div class="camp__actions">
           <button class="btn" data-open="${r.id}">Open</button>
+          <button class="btn btn--secondary" data-next="${r.id}">Plan next month</button>
           <button class="btn btn--danger" data-del="${r.id}">Delete</button>
         </div>
       </article>`;
@@ -180,7 +181,7 @@
 
   // ---------- Events ----------
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-action], [data-auth-mode], [data-open], [data-del]");
+    const t = e.target.closest("[data-action], [data-auth-mode], [data-open], [data-del], [data-next]");
     if (!t || !enabled) return;
     if (t.dataset.authMode) return setMode(t.dataset.authMode);
     if (t.dataset.open) {
@@ -189,6 +190,11 @@
       return;
     }
     if (t.dataset.del) return deleteCampaign(t.dataset.del, t);
+    if (t.dataset.next) {
+      const row = ($("#camp-list")._rows || []).find((r) => r.id === t.dataset.next);
+      if (row) app().continueFrom(row.brief, row.campaign);
+      return;
+    }
     const a = t.dataset.action;
     if (a === "signin") openAuth("signin");
     if (a === "signout") signOut();
@@ -197,9 +203,15 @@
   });
 
   // ---------- Boot ----------
-  window.Account = { changed: () => {}, enabled };
+  async function list() {
+    if (!user) return null;
+    const { data, error } = await sb.from("campaigns").select("id, name, brief, campaign, updated_at").order("updated_at", { ascending: false }).limit(25);
+    return error ? null : data;
+  }
+  window.Account = { changed: () => {}, enabled, signedIn: () => !!user, list: async () => null };
   if (!enabled) { refreshUI(); return; }
   window.Account.changed = changed;
+  window.Account.list = list;
   sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
   $("#auth-form").addEventListener("submit", submitAuth);
   $("#auth").addEventListener("click", (e) => { if (e.target === e.currentTarget) closeAuth(); });
@@ -209,6 +221,7 @@
     user = session ? session.user : null;
     refreshUI();
     if (event === "PASSWORD_RECOVERY") { openAuth("newpass"); return; }
+    if (!document.querySelector("#view-brief").hidden && (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "INITIAL_SESSION")) app().loadReuse();
     // A change that didn't reach the account last time (offline, error): try again on load.
     if (event === "INITIAL_SESSION" && user) {
       let pending = false; try { pending = localStorage.getItem(PENDING) === "1"; } catch {}
