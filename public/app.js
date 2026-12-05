@@ -367,7 +367,10 @@
     $("#form-error").hidden = true;
     const has = state.campaign && state.brief;
     $("#resume").hidden = !has;
-    if (has) $("#resume-name").textContent = state.campaign.name;
+    if (has) {
+      $("#resume-name").textContent = state.campaign.name;
+      $("#resume-where").textContent = state.cloudId ? "is saved to your account." : "is saved in this browser.";
+    }
     show("brief");
   }
   // Used by account.js (sign-in and saved campaigns).

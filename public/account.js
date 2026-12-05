@@ -10,6 +10,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmtDate = (iso, o) => new Date(iso.length === 10 ? iso + "T12:00:00" : iso).toLocaleDateString(undefined, o);
 
+  const PENDING = "monthful:unsaved"; // set while a change hasn't reached the account yet
   let sb = null;
   let user = null;
   let timer = null;
@@ -33,6 +34,7 @@
   function changed(state) {
     if (!enabled || !user || !state || !state.campaign) return;
     clearTimeout(timer);
+    try { localStorage.setItem(PENDING, "1"); } catch {}
     saveState = "saving"; refreshStatus();
     timer = setTimeout(() => persist(state), 1200);
   }
@@ -48,6 +50,7 @@
         app().setCloudId(data.id);
       }
       saveState = "saved";
+      try { localStorage.removeItem(PENDING); } catch {}
     } catch (e) {
       console.error("Save failed", e);
       saveState = "error";
@@ -206,6 +209,12 @@
     user = session ? session.user : null;
     refreshUI();
     if (event === "PASSWORD_RECOVERY") { openAuth("newpass"); return; }
+    // A change that didn't reach the account last time (offline, error): try again on load.
+    if (event === "INITIAL_SESSION" && user) {
+      let pending = false; try { pending = localStorage.getItem(PENDING) === "1"; } catch {}
+      const st = app().getState();
+      if (pending && st.campaign) changed(st);
+    }
     if (event === "SIGNED_IN" && !was) {
       app().toast(`Signed in as ${user.email}`);
       const st = app().getState();
