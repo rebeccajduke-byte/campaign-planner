@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planner | Monthful</title>
+  <meta name="description" content="Turn a business brief into an editable marketing calendar with content ideas, ad scripts, copy and creative briefs.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="wordmark" href="index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="46" rx="12" fill="none" stroke="currentColor" stroke-width="5"/><line x1="22" y1="6" x2="22" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="42" y1="6" x2="42" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle class="mark__moon" cx="32" cy="36" r="12"/></svg>Monthful</a>
+      <p class="mode" id="mode" aria-live="polite"></p>
+      <nav class="topbar__actions" aria-label="Campaign actions">
+        <button class="btn btn--quiet" data-action="export" data-needs-plan hidden>Export CSV</button>
+        <button class="btn btn--quiet" data-action="print" data-needs-plan hidden>Print</button>
+        <button class="btn btn--quiet" data-action="new" data-needs-plan hidden>New campaign</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Brief -->
+    <section class="view view--brief container" id="view-brief" aria-labelledby="brief-title">
+      <div class="brief__intro">
+        <h1 id="brief-title">Let’s plan your campaign.</h1>
+        <p class="lead">Fill in the brief and get a dated calendar with copy and briefs for every post. Everything stays editable.</p>
+        <ul class="gets" aria-label="What you get">
+          <li>Dated calendar</li><li>Content ideas</li><li>Ready-to-post copy</li><li>Ad scripts</li><li>Creative briefs</li>
+        </ul>
+        <div class="resume" id="resume" hidden>
+          <p>Your last campaign, <strong id="resume-name"></strong>, is saved in this browser.</p>
+          <button type="button" class="link" data-action="resume">Open it</button>
+        </div>
+      </div>
+
+      <form class="card brief__form" id="brief-form" novalidate>
+        <h2>The brief</h2>
+        <div class="field">
+          <label for="f-business">Business name</label>
+          <input id="f-business" name="business" required autocomplete="organization" placeholder="Your business name">
+        </div>
+        <div class="field">
+          <label for="f-brief">What you sell and what makes it different</label>
+          <textarea id="f-brief" name="brief" rows="3" required placeholder="What do you sell? What’s new or special right now?"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-audience">Target audience</label>
+          <textarea id="f-audience" name="audience" rows="2" required placeholder="Who are you trying to reach?"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-goal">Campaign goal</label>
+          <input id="f-goal" name="goal" required placeholder="What should this campaign achieve?">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-start">Start date</label>
+            <input id="f-start" name="startDate" type="date" required>
+          </div>
+          <div class="field">
+            <span class="label" id="l-weeks">Duration</span>
+            <div class="stepper" role="group" aria-labelledby="l-weeks">
+              <button type="button" class="stepper__btn" data-step="weeks" data-dir="-1" aria-label="Fewer weeks">−</button>
+              <output id="o-weeks" class="num">4 weeks</output>
+              <button type="button" class="stepper__btn" data-step="weeks" data-dir="1" aria-label="More weeks">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" id="l-per">Pieces per week</span>
+            <div class="stepper" role="group" aria-labelledby="l-per">
+              <button type="button" class="stepper__btn" data-step="perWeek" data-dir="-1" aria-label="Fewer pieces">−</button>
+              <output id="o-per" class="num">4</output>
+              <button type="button" class="stepper__btn" data-step="perWeek" data-dir="1" aria-label="More pieces">+</button>
+            </div>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Channels</legend>
+          <div class="chips" id="channels"></div>
+        </fieldset>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="actions">
+          <button class="btn" type="submit">Build my calendar</button>
+          <button class="btn btn--secondary" type="button" data-action="demo-example">Show demo</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Loading -->
+    <section class="view container" id="view-loading" hidden aria-busy="true" aria-labelledby="loading-title">
+      <div class="plan__head">
+        <h1 id="loading-title">Drafting your calendar</h1>
+        <p class="lead" id="loading-note">Planning the arc, dating every piece and writing the copy. This takes about 20 seconds.</p>
+      </div>
+      <div class="skeleton" aria-hidden="true">
+        <div class="skeleton__week"></div><div class="skeleton__week"></div><div class="skeleton__week"></div>
+      </div>
+    </section>
+
+    <!-- Error -->
+    <section class="view container" id="view-error" hidden aria-labelledby="error-title">
+      <div class="error-well">
+        <h1 id="error-title">The calendar didn’t come back</h1>
+        <p id="error-msg"></p>
+        <div class="actions">
+          <button class="btn" data-action="retry">Try again</button>
+          <button class="btn btn--secondary" data-action="demo">Use demo content instead</button>
+          <button class="btn btn--secondary" data-action="home">Edit the brief</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan -->
+    <section class="view container" id="view-plan" hidden aria-labelledby="plan-title">
+      <div class="plan__head">
+        <div>
+          <h1 id="plan-title" contenteditable="plaintext-only" spellcheck="false" data-bind="name"></h1>
+          <p class="tagline" contenteditable="plaintext-only" data-bind="tagline"></p>
+        </div>
+        <p class="lead bigidea" contenteditable="plaintext-only" data-bind="bigIdea"></p>
+      </div>
+
+      <ol class="phases" id="phases"></ol>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="View">
+          <button role="tab" id="tab-cal" aria-controls="panel-cal" aria-selected="true" data-tab="cal">Calendar</button>
+          <button role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false" tabindex="-1" data-tab="list">List</button>
+        </div>
+        <div class="filters" id="filters" aria-label="Filter by channel"></div>
+        <p class="count small" id="count"></p>
+      </div>
+
+      <div role="tabpanel" id="panel-cal" aria-labelledby="tab-cal" class="calendar" tabindex="0"></div>
+      <div role="tabpanel" id="panel-list" aria-labelledby="tab-list" hidden>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Date</th><th scope="col">Channel</th><th scope="col">Format</th><th scope="col">Title</th><th scope="col">Idea</th></tr></thead>
+            <tbody id="list-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editor drawer -->
+  <aside class="drawer" id="drawer" aria-labelledby="drawer-title" hidden>
+    <div class="drawer__head">
+      <h2 id="drawer-title">Edit piece</h2>
+      <button class="icon-btn" data-action="close" aria-label="Close editor">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+    <form class="drawer__body" id="item-form" autocomplete="off">
+      <div class="field-row">
+        <div class="field"><label for="i-date">Date</label><input id="i-date" name="date" type="date"></div>
+        <div class="field"><label for="i-channel">Channel</label><select id="i-channel" name="channel"></select></div>
+        <div class="field"><label for="i-format">Format</label><input id="i-format" name="format"></div>
+      </div>
+      <div class="field"><label for="i-title">Title</label><input id="i-title" name="title"></div>
+      <div class="field"><label for="i-idea">Content idea</label><textarea id="i-idea" name="idea" rows="3"></textarea></div>
+      <div class="field">
+        <div class="label-row"><label for="i-copy">Copy</label><button type="button" class="link" data-copy="copy">Copy text</button></div>
+        <textarea id="i-copy" name="copy" rows="6"></textarea>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="i-script">Ad script</label><button type="button" class="link" data-copy="adScript">Copy text</button></div>
+        <textarea id="i-script" name="adScript" rows="5" placeholder="No script for this format. Write one or rewrite the piece as a video."></textarea>
+      </div>
+      <fieldset class="brief-box">
+        <legend>Creative brief</legend>
+        <div class="field"><label for="i-obj">Objective</label><textarea id="i-obj" name="cb.objective" rows="2"></textarea></div>
+        <div class="field"><label for="i-msg">Key message</label><textarea id="i-msg" name="cb.keyMessage" rows="2"></textarea></div>
+        <div class="field"><label for="i-vis">Visuals</label><textarea id="i-vis" name="cb.visuals" rows="3"></textarea></div>
+        <div class="field-row">
+          <div class="field"><label for="i-cta">Call to action</label><input id="i-cta" name="cb.cta"></div>
+          <div class="field"><label for="i-del">Deliverables</label><input id="i-del" name="cb.deliverables"></div>
+        </div>
+      </fieldset>
+      <div class="rewrite">
+        <label for="i-note">Rewrite with AI</label>
+        <div class="rewrite__row">
+          <input id="i-note" placeholder="Optional: make it funnier, turn it into a video, add a discount">
+          <button type="button" class="btn" data-action="rewrite">Rewrite</button>
+        </div>
+        <p class="small" id="rewrite-status" aria-live="polite"></p>
+      </div>
+      <div class="drawer__foot">
+        <button type="button" class="btn btn--danger" data-action="delete">Delete piece</button>
+        <p class="small">Changes save as you type.</p>
+      </div>
+    </form>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-msg"></span>
+    <button class="link" id="toast-undo" hidden>Undo</button>
+  </div>
+
+  <script src="demo.js"></script>
+  <script src="sample.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

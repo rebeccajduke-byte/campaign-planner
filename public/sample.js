@@ -1,0 +1,110 @@
+// A hand-written sample campaign for the "Fill in an example" bakery brief.
+// Used in demo mode so the example reads like real AI output. Dates are offsets
+// in days from the campaign's start date.
+(function () {
+  const v = (fmt) => /reel|video|short|tiktok/i.test(fmt);
+  const P = (d, channel, format, title, idea, copy, adScript, cb) => ({ d, channel, format, title, idea, copy, adScript, creativeBrief: cb });
+  const CB = (objective, keyMessage, visuals, cta, deliverables) => ({ objective, keyMessage, visuals, cta, deliverables });
+
+  const items = [
+    P(0, "Instagram", "Reel", "The ovens are coming to Elm Street",
+      "A 12-second tease: dough being shaped at 4 a.m., then a cut to the papered-over windows on Elm Street. No reveal of the date yet.",
+      "Somebody has to be up at 4 a.m. so you can have warm sourdough at 7.\n\nWe're bringing the ovens to Elm Street. More soon.",
+      "0-3s: Close-up, hands folding dough under a single work light. Sound: the bench scraper.\n3-8s: Loaves sliding into the oven. On-screen: \"4:12 a.m.\"\n8-12s: Cut to Elm Street, papered windows, morning light. On-screen: \"Elm Street. Soon.\"",
+      CB("Start the buzz on Elm Street before anyone knows the date.", "Real bread, baked overnight, is coming to your street.", "Vertical video, warm low light, flour in the air. No faces needed.", "Follow for the opening date", "1080x1920 vertical video, 12 seconds")),
+    P(2, "Facebook", "Photo post", "Guess what's going in at Elm Street",
+      "Post a photo of the storefront with the sign covered and ask neighbors to guess. Builds comments and local reach.",
+      "New neighbors alert. Something warm is moving into Elm Street.\n\nThree guesses what it is (the smell might give it away). Drop your guess in the comments.",
+      "",
+      CB("Get locals talking in the comments.", "Something good is opening on your block.", "Storefront with the sign wrapped in brown paper, a bread basket in the window.", "Comment your guess", "1200x1200 image")),
+    P(3, "TikTok", "Short video", "What 18 hours of sourdough looks like",
+      "Time-lapse of one loaf from starter to slice. Shows the craft and why the bread tastes different.",
+      "Eighteen hours, one loaf. This is why we don't rush it. Coming soon to Elm Street.",
+      "0-2s: Hook. On-screen: \"This loaf took 18 hours.\"\n2-12s: Time-lapse: starter, mix, fold, proof, bake.\n12-15s: The slice, steam rising. VO: \"Worth the wait. Elm Street, soon.\"",
+      CB("Show the craft that sets the bakery apart.", "Slow bread tastes better, and we don't cut corners.", "Fixed-camera time-lapse on the bench, then a close-up slice with steam.", "Follow for opening day", "1080x1920 vertical video, 15 seconds")),
+    P(5, "Email", "Announcement email", "Opening day is set",
+      "Announce the opening date to the existing customer list and invite them to bring a neighbor.",
+      "Subject: We're opening on Elm Street\n\nThe second Hearth and Grain is almost ready. Same overnight sourdough, same early hours, now a short walk from Elm Street.\n\nOpening weekend is coming up fast. Bring a neighbor who hasn't tried us yet, and ask about the loyalty card at the counter.",
+      "",
+      CB("Turn existing fans into opening-day ambassadors.", "The bakery you love is opening closer to home.", "Header photo of the new counter with fresh loaves, warm light.", "Bring a neighbor on opening weekend", "Email header 600x300 and body copy")),
+    P(7, "Instagram", "Carousel", "Meet the morning menu",
+      "Five slides: one per item on the opening menu, each with a single line on what makes it good.",
+      "Swipe for the Elm Street morning menu.\n\nCountry sourdough. Cardamom buns. Seeded rye. A proper breakfast sandwich. And coffee strong enough for the remote-work crowd.\n\nWhich one are you coming for first?",
+      "",
+      CB("Make the menu feel concrete and tempting.", "There's something here for every morning.", "Five square slides, each item shot from above on a linen cloth, one line of text.", "Save this for opening day", "5 slides, 1080x1350")),
+    P(9, "Facebook", "Video post", "Your questions, answered",
+      "The baker answers the three most common questions neighbors ask: hours, parking and whether there's room to sit and work.",
+      "You asked, we answered. Opening hours, where to park and yes, there are tables with outlets for the laptop crowd.\n\nGot another question? Ask it below.",
+      "0-4s: Baker at the counter. VO: \"You've been asking. Here are the answers.\"\n4-10s: Hours card on screen while she talks.\n10-16s: Pan across the seating area and outlets.\n16-20s: \"See you on opening weekend.\"",
+      CB("Remove the small doubts that stop people from visiting.", "Easy to get to, easy to stay.", "Handheld, natural light, baker talking to camera; cutaways of tables and parking.", "Ask your question in the comments", "1080x1080 video, 20 seconds")),
+    P(10, "TikTok", "Short video", "A day at the Elm Street counter",
+      "Follow the first test day from 4 a.m. bake to the first customer, in quick cuts.",
+      "4 a.m. to first customer in 30 seconds. Elm Street, we're almost ready for you.",
+      "0-3s: Alarm at 3:45. On-screen: \"Bakery hours are weird.\"\n3-20s: Quick cuts of baking, stocking shelves, flipping the sign.\n20-30s: First customer's bite. On-screen: \"Opening weekend. Elm Street.\"",
+      CB("Give the new location a face and a personality.", "Real people, real early mornings, real bread.", "Fast cuts, warm color, the team's hands and faces.", "Follow and come say hi", "1080x1920 vertical video, 30 seconds")),
+    P(12, "Email", "Newsletter", "Why families love Saturday at the bakery",
+      "Newsletter aimed at young families: the kids' cinnamon knots, the stroller-friendly door and the Saturday morning routine.",
+      "Subject: Your new Saturday morning\n\nCinnamon knots for the kids, a real coffee for you and a door wide enough for the stroller. The Elm Street bakery was set up with Saturday mornings in mind.\n\nCome make it your routine starting opening weekend.",
+      "",
+      CB("Speak directly to young families.", "Saturday mornings just got easier.", "A table with small hands reaching for pastries, coffee cup in the corner.", "Plan your Saturday visit", "Email header 600x300 and body copy")),
+    P(14, "Instagram", "Story", "Countdown: one week to go",
+      "Story with a countdown sticker so followers get a reminder on opening day.",
+      "One week. Tap the countdown so you don't miss opening day on Elm Street.",
+      "",
+      CB("Collect reminders for opening day.", "Opening day is one week away.", "Full-screen photo of the finished shop at dawn with the countdown sticker.", "Tap to set a reminder", "1080x1920 story with countdown sticker")),
+    P(16, "Facebook", "Event post", "Opening weekend on Elm Street",
+      "Create the opening weekend event so people can RSVP and invite friends.",
+      "You're invited. Opening weekend at Hearth and Grain on Elm Street.\n\nFresh bread from 7 a.m., the full morning menu and loyalty cards at the counter. Tap \"Going\" and bring a neighbor.",
+      "",
+      CB("Get firm RSVPs for opening weekend.", "Opening weekend is the moment to come by.", "Event cover with the storefront and the opening dates in the brand type.", "Tap Going", "1920x1005 event cover")),
+    P(17, "TikTok", "Short video", "Rate our cardamom bun",
+      "Invite viewers to stitch or comment with their go-to bakery order. Builds engagement before opening.",
+      "Be honest: what's your bakery order? Ours is the cardamom bun, still warm. Tell us yours and we'll have it ready on Elm Street.",
+      "0-3s: Bun pulled apart, steam. On-screen: \"Rate it 1 to 10.\"\n3-10s: Baker takes a bite, reacts.\n10-15s: On-screen: \"What's your order? Comment below.\"",
+      CB("Spark comments and learn what people want.", "We bake what our neighbors love.", "Extreme close-up of the bun, warm light, one bite.", "Comment your order", "1080x1920 vertical video, 15 seconds")),
+    P(19, "Email", "Announcement email", "This weekend: doors open at 7",
+      "Final reminder two days out with the hours, address and the loyalty card offer.",
+      "Subject: Doors open at 7 this weekend\n\nThis is it. The Elm Street bakery opens this weekend at 7 a.m.\n\nCome early for the first loaves, grab a coffee and sign up for the loyalty card at the counter so your next visit counts too.",
+      "",
+      CB("Drive opening-weekend visits.", "This weekend, doors open at 7.", "The shop door half open, light spilling out, a stack of loyalty cards on the counter.", "Visit this weekend and grab a loyalty card", "Email header 600x300 and body copy")),
+    P(21, "Instagram", "Reel", "We're open",
+      "Opening morning reel: the line outside, the first loaves out of the oven and the first loyalty card signed.",
+      "We're open on Elm Street. Thank you for being here this morning.\n\nCome by all weekend, and don't forget your loyalty card.",
+      "0-3s: The sign flips to Open.\n3-10s: The line, the first loaves coming out.\n10-15s: A customer signing up for a loyalty card. On-screen: \"Open all weekend.\"",
+      CB("Show momentum and pull in people who haven't come yet.", "It's open, and the neighborhood showed up.", "Real opening-morning footage, quick cuts, warm and busy.", "Visit this weekend", "1080x1920 vertical video, 15 seconds")),
+    P(23, "Facebook", "Photo post", "Thank you, Elm Street",
+      "A thank-you post with a photo of the opening crowd, plus a reminder that the loyalty card starts paying back on the next visit.",
+      "Thank you for an amazing opening weekend, Elm Street.\n\nIf you picked up a loyalty card, your next coffee is already on its way. If you missed it, there's still time: ask at the counter.",
+      "",
+      CB("Keep the energy going after opening weekend.", "You made opening weekend; the loyalty card makes the next visit better.", "The team behind the counter with empty bread shelves, smiling.", "Pick up your loyalty card", "1200x1200 image")),
+    P(25, "Email", "Newsletter", "Your loyalty card, explained",
+      "Follow-up for new sign-ups: how the card works and a nudge for a second visit within the week.",
+      "Subject: Your loyalty card is working\n\nThanks for signing up. Every visit adds a stamp, and the tenth coffee is on us. Come back this week and you're already on your way.",
+      "",
+      CB("Turn first-time visitors into regulars.", "Your second visit counts.", "Close-up of a stamped loyalty card on the counter next to a coffee.", "Come back this week", "Email header 600x300 and body copy")),
+    P(27, "Instagram", "Carousel", "What you ordered on opening weekend",
+      "Recap carousel of the opening weekend's most-ordered items (to be filled in with the real order counts), inviting people to try the rest.",
+      "Opening weekend, by the numbers you ordered (we'll fill these in from the till).\n\nSwipe to see what Elm Street loved, then come try the rest of the menu.",
+      "",
+      CB("Close the campaign with social proof from real orders.", "Your neighbors already have favorites.", "Slides with each item photographed from above; leave spaces for the real order counts.", "Come try the rest of the menu", "5 slides, 1080x1350")),
+  ];
+
+  function build(brief) {
+    const start = new Date(brief.startDate + "T12:00:00");
+    const iso = (n) => { const d = new Date(start); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+    return {
+      name: "Warm Bread on Elm Street",
+      tagline: "Fresh bread, a new street, one big weekend.",
+      bigIdea: "Make the new Elm Street bakery feel like a neighbor before it opens: show the overnight craft, answer the small questions, then turn opening weekend into the start of a habit with the loyalty card.",
+      phases: [
+        { name: "Tease", weeks: "Week 1", focus: "Build curiosity on Elm Street without giving away everything." },
+        { name: "Show the craft", weeks: "Week 2", focus: "Show the bread, the people and why it's worth the walk." },
+        { name: "Open the doors", weeks: "Week 3", focus: "Count down, collect RSVPs and make opening weekend the plan." },
+        { name: "Make it a habit", weeks: "Week 4", focus: "Thank the neighborhood and turn first visits into regulars." },
+      ],
+      items: items.map((x) => ({ ...x, id: crypto.randomUUID(), date: iso(x.d), adScript: v(x.format) ? x.adScript : x.adScript || "" })),
+    };
+  }
+
+  window.CampaignSample = { business: "Hearth and Grain Bakery", build };
+})();

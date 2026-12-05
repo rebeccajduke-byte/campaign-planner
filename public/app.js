@@ -1,4 +1,4 @@
-// Campaign Planner front end. Plain JavaScript, no build step.
+// Monthful front end. Plain JavaScript, no build step.
 (function () {
   const CHANNELS = ["Instagram", "Facebook", "TikTok", "LinkedIn", "Email", "Google Ads", "YouTube", "Blog"];
   const DEFAULT_CHANNELS = ["Instagram", "Facebook", "Email"];
@@ -92,7 +92,8 @@
     let campaign;
     try {
       if (forceDemo || aiAvailable === false) throw Object.assign(new Error("demo"), { demo: true });
-      const res = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "campaign", brief }) });
+      const res = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "campaign", brief }) })
+        .catch(() => { aiAvailable = false; throw Object.assign(new Error("demo"), { demo: true }); }); // opened as a file, no server
       if (res.status === 501 || res.status === 404 || res.status === 405) { aiAvailable = false; throw Object.assign(new Error("demo"), { demo: true }); }
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "The AI service returned an error.");
@@ -102,7 +103,8 @@
     } catch (e) {
       if (!e.demo) { showError(e.message); return; }
       await wait(700);
-      campaign = normalize(window.CampaignDemo.build(brief));
+      const S = window.CampaignSample;
+      campaign = normalize(S && brief.business === S.business ? S.build(brief) : window.CampaignDemo.build(brief));
     }
     setMode();
     state.campaign = campaign; save();
@@ -218,7 +220,8 @@
       let fresh;
       if (aiAvailable === false) fresh = window.CampaignDemo.rewrite(state.brief, it, note);
       else {
-        const res = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "item", brief: state.brief, item: { ...it, note }, campaign: { name: state.campaign.name, bigIdea: state.campaign.bigIdea } }) });
+        const res = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "item", brief: state.brief, item: { ...it, note }, campaign: { name: state.campaign.name, bigIdea: state.campaign.bigIdea } }) })
+          .catch(() => ({ status: 501 }));
         if (res.status === 501 || res.status === 404 || res.status === 405) { aiAvailable = false; setMode(); fresh = window.CampaignDemo.rewrite(state.brief, it, note); }
         else { const data = await res.json(); if (!res.ok) throw new Error(data.error || "Rewrite failed."); fresh = data; }
       }
@@ -290,9 +293,10 @@
     }
     if (t.matches("[role=tab]")) return selectTab(t.dataset.tab);
     const a = t.dataset.action;
-    if (a === "home") { e.preventDefault(); if (state.campaign) { renderPlan(); show("plan"); } else { fillForm(state.brief); show("brief"); } }
-    if (a === "new") { fillForm(state.brief); show("brief"); }
-    if (a === "example") fillForm(EXAMPLE);
+    if (a === "new") openBrief();
+    if (a === "home") { fillForm(state.brief); show("brief"); }
+    if (a === "resume") { renderPlan(); show("plan"); }
+    if (a === "demo-example") { const ex = { ...EXAMPLE, startDate: nextMonday() }; fillForm(ex); generate(ex, true); }
     if (a === "retry") generate(state.brief);
     if (a === "demo") generate(state.brief, true);
     if (a === "export") exportCSV();
@@ -355,7 +359,16 @@
   };
 
   // ---------- Boot ----------
-  if (state.campaign && state.brief) { fillForm(state.brief); renderPlan(); show("plan"); }
-  else { fillForm(state.brief); show("brief"); }
+  // Always open on a blank brief, so nobody thinks they're stuck with old or sample content.
+  function openBrief() {
+    fillForm(null);
+    $$("#brief-form [aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    $("#form-error").hidden = true;
+    const has = state.campaign && state.brief;
+    $("#resume").hidden = !has;
+    if (has) $("#resume-name").textContent = state.campaign.name;
+    show("brief");
+  }
+  openBrief();
   setMode();
 })();

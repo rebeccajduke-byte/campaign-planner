@@ -3,206 +3,138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campaign Planner</title>
-  <meta name="description" content="Turn a business brief into an editable marketing calendar with content ideas, ad scripts, copy and creative briefs.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="app.css">
+  <title>Monthful: a month of marketing, planned in minutes</title>
+  <meta name="description" content="Describe your business once. Monthful gives you a dated marketing calendar with the copy, ad scripts and creative briefs for every post.">
+  <link rel="preload" href="fonts/gabarito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar__inner">
-      <a class="wordmark" href="#" data-action="home">Campaign Planner</a>
-      <p class="mode" id="mode" aria-live="polite"></p>
-      <nav class="topbar__actions" aria-label="Campaign actions">
-        <button class="btn btn--quiet" data-action="export" data-needs-plan hidden>Export CSV</button>
-        <button class="btn btn--quiet" data-action="print" data-needs-plan hidden>Print</button>
-        <button class="btn btn--secondary" data-action="new" data-needs-plan hidden>New campaign</button>
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__word" href="index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="46" rx="12" fill="none" stroke="currentColor" stroke-width="5"/><line x1="22" y1="6" x2="22" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="42" y1="6" x2="42" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle class="mark__moon" cx="32" cy="36" r="12"/></svg>Monthful</a>
+      <nav class="nav__links" aria-label="Main">
+        <a class="pill" href="#how">How it works</a>
+        <a class="pill" href="#example">See a post</a>
+        <a class="btn btn--primary" href="app.html">Open the planner</a>
       </nav>
     </div>
   </header>
 
-  <main id="app">
-    <!-- Brief -->
-    <section class="view view--brief container" id="view-brief" aria-labelledby="brief-title">
-      <div class="brief__intro">
-        <h1 id="brief-title">Plan a whole campaign before lunch.</h1>
-        <p class="lead">Describe the business and the goal. Get a dated calendar you can drag, edit and rewrite, with copy and briefs for every piece.</p>
-        <ol class="ruled">
-          <li><span class="small">Calendar</span><span>Every post dated, by channel</span></li>
-          <li><span class="small">Ideas</span><span>Why each piece works</span></li>
-          <li><span class="small">Copy</span><span>Ready-to-post captions and emails</span></li>
-          <li><span class="small">Ad scripts</span><span>Lines for every video spot</span></li>
-          <li><span class="small">Creative briefs</span><span>Hand-off notes for your designer</span></li>
-        </ol>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <h1 id="hero-title">A month of marketing, planned in minutes.</h1>
+        <p class="lead">Describe your business once. Get every post dated, written and ready.</p>
+        <a class="btn btn--primary btn--big" href="app.html">Open the planner</a>
+        <p class="note">Free to try. No account needed.</p>
       </div>
-
-      <form class="well brief__form" id="brief-form" novalidate>
-        <h2>The brief</h2>
-        <div class="field">
-          <label for="f-business">Business name</label>
-          <input id="f-business" name="business" required autocomplete="organization" placeholder="Hearth and Grain Bakery">
-        </div>
-        <div class="field">
-          <label for="f-brief">What you sell and what makes it different</label>
-          <textarea id="f-brief" name="brief" rows="3" required placeholder="A neighborhood sourdough bakery opening a second location in March."></textarea>
-        </div>
-        <div class="field">
-          <label for="f-audience">Target audience</label>
-          <textarea id="f-audience" name="audience" rows="2" required placeholder="Young families and remote workers within two miles of the new shop."></textarea>
-        </div>
-        <div class="field">
-          <label for="f-goal">Campaign goal</label>
-          <input id="f-goal" name="goal" required placeholder="Get 300 people through the door on opening weekend.">
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-start">Start date</label>
-            <input id="f-start" name="startDate" type="date" required>
-          </div>
-          <div class="field">
-            <span class="label" id="l-weeks">Duration</span>
-            <div class="stepper" role="group" aria-labelledby="l-weeks">
-              <button type="button" class="stepper__btn" data-step="weeks" data-dir="-1" aria-label="Fewer weeks">−</button>
-              <output id="o-weeks" class="num">4 weeks</output>
-              <button type="button" class="stepper__btn" data-step="weeks" data-dir="1" aria-label="More weeks">+</button>
-            </div>
-          </div>
-          <div class="field">
-            <span class="label" id="l-per">Pieces per week</span>
-            <div class="stepper" role="group" aria-labelledby="l-per">
-              <button type="button" class="stepper__btn" data-step="perWeek" data-dir="-1" aria-label="Fewer pieces">−</button>
-              <output id="o-per" class="num">4</output>
-              <button type="button" class="stepper__btn" data-step="perWeek" data-dir="1" aria-label="More pieces">+</button>
-            </div>
-          </div>
-        </div>
-        <fieldset class="field">
-          <legend>Channels</legend>
-          <div class="chips" id="channels"></div>
-        </fieldset>
-        <p class="form-error" id="form-error" role="alert" hidden></p>
-        <div class="actions">
-          <button class="btn" type="submit">Build my calendar</button>
-          <button class="btn btn--secondary" type="button" data-action="example">Fill in an example</button>
-        </div>
-      </form>
+      <figure class="hero__shot">
+        <img src="img/calendar.jpg" width="1920" height="1200" alt="The Monthful calendar: a four-week campaign for a bakery, with phases across the top and dated posts for Instagram, Facebook, TikTok and email.">
+      </figure>
     </section>
 
-    <!-- Loading -->
-    <section class="view container" id="view-loading" hidden aria-busy="true" aria-labelledby="loading-title">
-      <div class="plan__head">
-        <h1 id="loading-title">Drafting your calendar</h1>
-        <p class="lead" id="loading-note">Planning the arc, dating every piece and writing the copy. This takes about 20 seconds.</p>
-      </div>
-      <div class="skeleton" aria-hidden="true">
-        <div class="skeleton__week"></div><div class="skeleton__week"></div><div class="skeleton__week"></div>
-      </div>
-    </section>
-
-    <!-- Error -->
-    <section class="view container" id="view-error" hidden aria-labelledby="error-title">
-      <div class="well error-well">
-        <h1 id="error-title">The calendar didn’t come back</h1>
-        <p id="error-msg"></p>
-        <div class="actions">
-          <button class="btn" data-action="retry">Try again</button>
-          <button class="btn btn--secondary" data-action="demo">Use demo content instead</button>
-          <button class="btn btn--secondary" data-action="home">Edit the brief</button>
+    <section class="figure-band" aria-labelledby="fig-title">
+      <div class="container figure-band__inner">
+        <p class="figure" aria-hidden="true">16</p>
+        <div class="figure-band__text">
+          <h2 id="fig-title">Posts from one short brief.</h2>
+          <p>That’s the demo campaign: four weeks across Instagram, Facebook, TikTok and email, each post with its own copy and creative brief.</p>
         </div>
       </div>
     </section>
 
-    <!-- Plan -->
-    <section class="view container" id="view-plan" hidden aria-labelledby="plan-title">
-      <div class="plan__head">
-        <div>
-          <h1 id="plan-title" contenteditable="plaintext-only" spellcheck="false" data-bind="name"></h1>
-          <p class="tagline" contenteditable="plaintext-only" data-bind="tagline"></p>
-        </div>
-        <p class="lead bigidea" contenteditable="plaintext-only" data-bind="bigIdea"></p>
+    <section class="how container" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">Four steps from brief to a finished month.</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="step__text">
+            <h3>1. Write the brief</h3>
+            <p>Your business, who you want to reach, the goal and how long you have. Pick the channels you actually use.</p>
+          </div>
+          <figure class="shot shot--tall"><img src="img/brief.jpg" width="891" height="1280" loading="lazy" alt="The brief form, filled in for a bakery opening a second location."></figure>
+        </li>
+        <li class="step step--flip">
+          <div class="step__text">
+            <h3>2. Get the calendar</h3>
+            <p>The AI plans the story of your campaign, then dates every post across your channels so it builds week by week.</p>
+          </div>
+          <ol class="arc" aria-label="Example campaign arc">
+            <li><span>Week 1</span><strong>Tease</strong></li>
+            <li><span>Week 2</span><strong>Show the craft</strong></li>
+            <li><span>Week 3</span><strong>Open the doors</strong></li>
+            <li><span>Week 4</span><strong>Make it a habit</strong></li>
+          </ol>
+        </li>
+        <li class="step">
+          <div class="step__text">
+            <h3>3. Shape every post</h3>
+            <p>Drag posts to new days. Edit any line. Ask the AI to rewrite one post: funnier, shorter, or as a video.</p>
+          </div>
+          <figure class="shot shot--tall"><img src="img/editor.jpg" width="750" height="1164" loading="lazy" alt="The editor for one post, showing its date, channel, format, title, idea, copy and ad script."></figure>
+        </li>
+        <li class="step step--flip">
+          <div class="step__text">
+            <h3>4. Hand it off</h3>
+            <p>Export the plan to a spreadsheet or print it. Your designer, team or client gets the whole month at once.</p>
+          </div>
+          <figure class="shot"><img src="img/list.jpg" width="1728" height="820" loading="lazy" alt="The list view: every post in date order with its channel, format, title and idea."></figure>
+        </li>
+      </ol>
+    </section>
+
+    <section class="example container" id="example" aria-labelledby="ex-title">
+      <div class="example__intro">
+        <h2 id="ex-title">Every post comes ready to make.</h2>
+        <p>Not just a topic. Here’s one post from the bakery demo, exactly as the planner writes it.</p>
       </div>
+      <article class="card post">
+        <h3>What 18 hours of sourdough looks like</h3>
+        <dl class="post__rows">
+          <div><dt>Channel</dt><dd>TikTok, short video</dd></div>
+          <div><dt>Idea</dt><dd>Time-lapse of one loaf from starter to slice, to show why the bread tastes different.</dd></div>
+          <div><dt>Copy</dt><dd>Eighteen hours, one loaf. This is why we don’t rush it. Coming soon to Elm Street.</dd></div>
+          <div><dt>Ad script</dt><dd>Hook on the 18 hours, time-lapse of the bake, then the slice with steam rising.</dd></div>
+          <div><dt>Creative brief</dt><dd>Fixed camera on the bench, warm light. Vertical video, 15 seconds.</dd></div>
+        </dl>
+      </article>
+    </section>
 
-      <ol class="phases" id="phases"></ol>
-
-      <div class="toolbar">
-        <div class="tabs" role="tablist" aria-label="View">
-          <button role="tab" id="tab-cal" aria-controls="panel-cal" aria-selected="true" data-tab="cal">Calendar</button>
-          <button role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false" tabindex="-1" data-tab="list">List</button>
+    <section class="who container" aria-labelledby="who-title">
+      <h2 id="who-title">Made for people who sell, not people who plan.</h2>
+      <div class="who__grid">
+        <div class="tile">
+          <h3>Small business owners</h3>
+          <p>You know your customers. You don’t have a free afternoon to plan a month of posts.</p>
         </div>
-        <div class="filters" id="filters" aria-label="Filter by channel"></div>
-        <p class="count small" id="count"></p>
+        <div class="tile">
+          <h3>Freelance marketers</h3>
+          <p>Walk into the first client call with a full month already drafted.</p>
+        </div>
+        <div class="tile">
+          <h3>Agencies</h3>
+          <p>Start every pitch and every new account from a plan, not a blank page.</p>
+        </div>
       </div>
+    </section>
 
-      <div role="tabpanel" id="panel-cal" aria-labelledby="tab-cal" class="calendar" tabindex="0"></div>
-      <div role="tabpanel" id="panel-list" aria-labelledby="tab-list" hidden>
-        <div class="table-wrap">
-          <table class="table">
-            <thead><tr><th scope="col">Date</th><th scope="col">Channel</th><th scope="col">Format</th><th scope="col">Title</th><th scope="col">Idea</th></tr></thead>
-            <tbody id="list-body"></tbody>
-          </table>
-        </div>
+    <section class="close" aria-labelledby="close-title">
+      <div class="container close__inner">
+        <h2 id="close-title">Plan your next campaign today.</h2>
+        <a class="btn btn--primary btn--big" href="app.html">Open the planner</a>
       </div>
     </section>
   </main>
 
-  <!-- Editor drawer -->
-  <aside class="drawer" id="drawer" aria-labelledby="drawer-title" hidden>
-    <div class="drawer__head">
-      <h2 id="drawer-title">Edit piece</h2>
-      <button class="icon-btn" data-action="close" aria-label="Close editor">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6"/></svg>
-      </button>
+  <footer class="foot container">
+    <div class="foot__links">
+      <a href="app.html">Open the planner</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/rebeccajduke-byte/campaign-planner">Source on GitHub</a>
     </div>
-    <form class="drawer__body" id="item-form" autocomplete="off">
-      <div class="field-row">
-        <div class="field"><label for="i-date">Date</label><input id="i-date" name="date" type="date"></div>
-        <div class="field"><label for="i-channel">Channel</label><select id="i-channel" name="channel"></select></div>
-        <div class="field"><label for="i-format">Format</label><input id="i-format" name="format"></div>
-      </div>
-      <div class="field"><label for="i-title">Title</label><input id="i-title" name="title"></div>
-      <div class="field"><label for="i-idea">Content idea</label><textarea id="i-idea" name="idea" rows="3"></textarea></div>
-      <div class="field">
-        <div class="label-row"><label for="i-copy">Copy</label><button type="button" class="link" data-copy="copy">Copy text</button></div>
-        <textarea id="i-copy" name="copy" rows="6"></textarea>
-      </div>
-      <div class="field">
-        <div class="label-row"><label for="i-script">Ad script</label><button type="button" class="link" data-copy="adScript">Copy text</button></div>
-        <textarea id="i-script" name="adScript" rows="5" placeholder="No script for this format. Write one or rewrite the piece as a video."></textarea>
-      </div>
-      <fieldset class="brief-box">
-        <legend>Creative brief</legend>
-        <div class="field"><label for="i-obj">Objective</label><textarea id="i-obj" name="cb.objective" rows="2"></textarea></div>
-        <div class="field"><label for="i-msg">Key message</label><textarea id="i-msg" name="cb.keyMessage" rows="2"></textarea></div>
-        <div class="field"><label for="i-vis">Visuals</label><textarea id="i-vis" name="cb.visuals" rows="3"></textarea></div>
-        <div class="field-row">
-          <div class="field"><label for="i-cta">Call to action</label><input id="i-cta" name="cb.cta"></div>
-          <div class="field"><label for="i-del">Deliverables</label><input id="i-del" name="cb.deliverables"></div>
-        </div>
-      </fieldset>
-      <div class="rewrite">
-        <label for="i-note">Rewrite with AI</label>
-        <div class="rewrite__row">
-          <input id="i-note" placeholder="Optional: make it funnier, turn it into a video, add a discount">
-          <button type="button" class="btn" data-action="rewrite">Rewrite</button>
-        </div>
-        <p class="small" id="rewrite-status" aria-live="polite"></p>
-      </div>
-      <div class="drawer__foot">
-        <button type="button" class="btn btn--danger" data-action="delete">Delete piece</button>
-        <p class="small">Changes save as you type.</p>
-      </div>
-    </form>
-  </aside>
-  <div class="scrim" id="scrim" hidden></div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
-    <span id="toast-msg"></span>
-    <button class="link" id="toast-undo" hidden>Undo</button>
-  </div>
-
-  <script src="demo.js"></script>
-  <script src="app.js"></script>
+    <p class="foot__note">Built for the Outskill AI Accelerator hackathon, 2026. AI by Google Gemini.</p>
+    <p class="foot__word" aria-hidden="true">Monthful</p>
+  </footer>
 </body>
 </html>
