@@ -14,6 +14,10 @@ create index if not exists campaigns_user_updated_idx on public.campaigns (user_
 
 alter table public.campaigns enable row level security;
 
+-- New Supabase projects don't grant table access to signed-in users by default.
+-- This lets the "authenticated" role use the table; the policies below still limit each person to their own rows.
+grant select, insert, update, delete on public.campaigns to authenticated;
+
 drop policy if exists "Read own campaigns" on public.campaigns;
 create policy "Read own campaigns" on public.campaigns for select to authenticated using (auth.uid() = user_id);
 
