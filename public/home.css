@@ -95,6 +95,19 @@
 .tile h3 { font-size: var(--text-title); }
 .tile p { color: var(--color-muted); font-weight: 500; }
 
+/* ---------- Coming soon ---------- */
+.soon { padding-block: 0 var(--section-gap-s); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; }
+.soon__text { display: grid; gap: var(--space-md); justify-items: start; }
+.soon__tag { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-control); background: var(--color-focus); color: var(--color-card-ink); font-weight: 700; font-size: var(--text-sm); }
+.soon h2 { font-size: var(--text-section); max-width: 14ch; }
+.soon__text > p:last-child { color: var(--color-muted); font-weight: 500; font-size: var(--text-lead); max-width: 44ch; }
+.soon__channels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+.soon__channels li { background: var(--color-paper-3); border-radius: var(--radius-card); padding: var(--space-xl) var(--space-lg); font: var(--display-weight) var(--text-2xl)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.soon__channels li:nth-child(2) { rotate: 1.5deg; }
+.soon__channels li:nth-child(3) { rotate: -1.5deg; }
+.note a { color: var(--color-ink); text-decoration-thickness: 2px; }
+.note a:hover { text-decoration-color: var(--color-accent); }
+
 /* ---------- Close and footer ---------- */
 .close { background: var(--color-paper-2); padding-block: var(--space-3xl); }
 .close__inner { display: grid; justify-items: start; gap: var(--space-xl); }
@@ -111,7 +124,7 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 60rem) {
-  .hero, .step, .example, .figure-band__inner { grid-template-columns: minmax(0, 1fr); }
+  .hero, .step, .example, .figure-band__inner, .soon { grid-template-columns: minmax(0, 1fr); }
   .step--flip .step__text { order: 0; }
   .hero { min-height: 0; padding-top: var(--space-xl); }
   .step { padding: var(--space-xl); }
@@ -119,7 +132,8 @@
   .tile { min-height: 0; }
 }
 @media (max-width: 40rem) {
-  .nav__links .pill { display: none; }
+  .nav__links .pill:not([href*="signin"]) { display: none; }
+  .soon__channels li { rotate: 0deg; }
   .nav__word { font-size: var(--text-lg); }
   .step, .card, .tile { padding: var(--space-lg); }
   .post__rows > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }

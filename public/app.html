@@ -18,6 +18,9 @@
         <button class="btn btn--quiet" data-action="export" data-needs-plan hidden>Export CSV</button>
         <button class="btn btn--quiet" data-action="print" data-needs-plan hidden>Print</button>
         <button class="btn btn--quiet" data-action="new" data-needs-plan hidden>New campaign</button>
+        <button class="btn btn--quiet" data-action="campaigns" data-auth="in" hidden>My campaigns</button>
+        <button class="btn btn--quiet" data-action="signin" data-auth="out" hidden>Sign in</button>
+        <button class="btn btn--quiet" data-action="signout" data-auth="in" hidden>Sign out</button>
       </nav>
     </div>
   </header>
@@ -28,6 +31,10 @@
       <div class="brief__intro">
         <h1 id="brief-title">Let’s plan your campaign.</h1>
         <p class="lead">Fill in the brief and get a dated calendar with copy and briefs for every post. Everything stays editable.</p>
+        <div class="intro-actions">
+          <button class="btn btn--secondary" type="button" data-action="demo-example">Show demo</button>
+          <span class="small">See a finished sample campaign first.</span>
+        </div>
         <ul class="gets" aria-label="What you get">
           <li>Dated calendar</li><li>Content ideas</li><li>Ready-to-post copy</li><li>Ad scripts</li><li>Creative briefs</li>
         </ul>
@@ -84,7 +91,6 @@
         <p class="form-error" id="form-error" role="alert" hidden></p>
         <div class="actions">
           <button class="btn" type="submit">Build my calendar</button>
-          <button class="btn btn--secondary" type="button" data-action="demo-example">Show demo</button>
         </div>
       </form>
     </section>
@@ -113,6 +119,26 @@
       </div>
     </section>
 
+    <!-- My campaigns (signed in) -->
+    <section class="view container" id="view-campaigns" hidden aria-labelledby="camps-title">
+      <div class="plan__head">
+        <div>
+          <h1 id="camps-title">My campaigns</h1>
+          <p class="lead" id="camps-sub">Every campaign you build while signed in is saved here.</p>
+        </div>
+        <div class="actions"><button class="btn" data-action="new">New campaign</button></div>
+      </div>
+      <div class="camp-list" id="camp-list" aria-live="polite"></div>
+      <aside class="soon" aria-labelledby="soon-title">
+        <div>
+          <h2 id="soon-title">Performance dashboard</h2>
+          <p class="soon__tag">Coming soon</p>
+        </div>
+        <p>Connect your accounts to see clicks, reach and engagement for every post in your calendar, in one dashboard.</p>
+        <ul class="gets" aria-label="Planned connections"><li>TikTok</li><li>LinkedIn</li><li>Facebook</li><li>Instagram</li></ul>
+      </aside>
+    </section>
+
     <!-- Plan -->
     <section class="view container" id="view-plan" hidden aria-labelledby="plan-title">
       <div class="plan__head">
@@ -132,6 +158,7 @@
         </div>
         <div class="filters" id="filters" aria-label="Filter by channel"></div>
         <p class="count small" id="count"></p>
+        <p class="save-status small" id="save-status" aria-live="polite"></p>
       </div>
 
       <div role="tabpanel" id="panel-cal" aria-labelledby="tab-cal" class="calendar" tabindex="0"></div>
@@ -201,8 +228,32 @@
     <button class="link" id="toast-undo" hidden>Undo</button>
   </div>
 
+  <dialog class="auth" id="auth" aria-labelledby="auth-title">
+    <form id="auth-form" novalidate>
+      <div class="auth__head">
+        <h2 id="auth-title">Sign in</h2>
+        <button type="button" class="icon-btn" data-action="auth-close" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+      <p class="auth__sub" id="auth-sub">Keep every campaign you build, on any device.</p>
+      <div class="field" id="auth-email-field"><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email" required></div>
+      <div class="field" id="auth-pass-field"><label for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="current-password" minlength="8" required></div>
+      <p class="form-error" id="auth-error" role="alert" hidden></p>
+      <p class="auth__ok" id="auth-ok" role="status" hidden></p>
+      <div class="actions">
+        <button class="btn" type="submit" id="auth-submit">Sign in</button>
+        <button type="button" class="link" data-auth-mode="reset" id="auth-forgot">Forgot password?</button>
+      </div>
+      <p class="auth__switch" id="auth-switch"></p>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script src="demo.js"></script>
   <script src="sample.js"></script>
   <script src="app.js"></script>
+  <script src="account.js"></script>
 </body>
 </html>

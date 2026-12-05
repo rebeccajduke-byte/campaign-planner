@@ -15,11 +15,12 @@
 
   // ---------- Storage ----------
   function load() { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } }
-  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* storage full or blocked */ } }
+  function store() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* storage full or blocked */ } }
+  function save() { store(); if (window.Account) window.Account.changed(state); }
 
   // ---------- Views ----------
   function show(view) {
-    ["brief", "loading", "error", "plan"].forEach((v) => ($("#view-" + v).hidden = v !== view));
+    ["brief", "loading", "error", "plan", "campaigns"].forEach((v) => ($("#view-" + v).hidden = v !== view));
     $$("[data-needs-plan]").forEach((b) => (b.hidden = view !== "plan"));
     window.scrollTo({ top: 0 });
   }
@@ -107,7 +108,7 @@
       campaign = normalize(S && brief.business === S.business ? S.build(brief) : window.CampaignDemo.build(brief));
     }
     setMode();
-    state.campaign = campaign; save();
+    state.campaign = campaign; state.cloudId = null; save();
     filter = new Set();
     renderPlan(); show("plan");
   }
@@ -369,6 +370,17 @@
     if (has) $("#resume-name").textContent = state.campaign.name;
     show("brief");
   }
+  // Used by account.js (sign-in and saved campaigns).
+  window.MonthfulApp = {
+    getState: () => state,
+    setCloudId(id) { state.cloudId = id; store(); },
+    open(rec) {
+      state = { brief: rec.brief, campaign: rec.campaign, cloudId: rec.id };
+      store(); filter = new Set(); renderPlan(); show("plan");
+    },
+    show, openBrief, toast,
+  };
+
   openBrief();
   setMode();
 })();

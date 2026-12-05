@@ -245,3 +245,58 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   #panel-list[hidden] { display: block !important; }
   #panel-cal { display: none; }
 }
+
+/* ---------- Brief intro: demo button ---------- */
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
+.intro-actions .small { color: var(--color-muted); }
+
+/* ---------- Save status ---------- */
+.save-status { width: 100%; text-align: right; margin-top: calc(var(--space-sm) * -1); }
+.save-status .link { color: var(--color-ink); }
+
+/* ---------- My campaigns ---------- */
+.camp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-md); margin-bottom: var(--space-2xl); }
+.camp { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-lg); display: grid; gap: var(--space-2xs); align-content: start; transition: background-color var(--dur-micro) var(--ease-out); }
+.camp:hover { background: color-mix(in oklab, var(--color-paper-2) 70%, var(--color-rule)); }
+.camp__biz { font-weight: 700; font-size: var(--text-sm); color: var(--color-accent); }
+.camp__name { font-size: var(--text-xl); margin-bottom: var(--space-2xs); }
+.camp__meta { color: var(--color-ink-2); font-weight: 500; font-size: var(--text-sm); }
+.camp__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
+.camp__actions .btn { min-height: 40px; font-size: var(--text-sm); }
+.camp-empty { grid-column: 1 / -1; background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-2xl); display: grid; gap: var(--space-md); justify-items: start; }
+
+/* ---------- Coming soon ---------- */
+.soon { background: var(--color-paper-3); border-radius: var(--radius-card); padding: var(--space-xl); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-md) var(--space-xl); align-items: start; }
+.soon h2 { font-size: var(--text-2xl); }
+.soon__tag { display: inline-block; margin-top: var(--space-xs); padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-control); background: var(--color-focus); color: var(--color-card-ink); font-weight: 700; font-size: var(--text-sm); }
+.soon > p { color: var(--color-ink-2); font-weight: 500; }
+.soon .gets { grid-column: 2; margin: 0; }
+
+/* ---------- Auth dialog ---------- */
+.auth { width: min(calc(100% - var(--space-lg)), 460px); border: 0; padding: 0; border-radius: var(--radius-card); background: var(--color-card); color: var(--color-card-ink); box-shadow: var(--shadow-card); }
+.auth::backdrop { background: var(--color-scrim); }
+.auth form { padding: var(--space-xl); }
+.auth__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2xs); }
+.auth__head h2 { font-size: var(--text-2xl); }
+.auth .icon-btn { color: var(--color-card-ink); }
+.auth .icon-btn:hover { background: var(--color-card-tint); }
+.auth__sub { color: var(--color-card-meta); font-weight: 500; margin-bottom: var(--space-lg); }
+.auth input { background: var(--color-card-field); color: var(--color-card-ink); border-color: var(--color-card-line); }
+.auth input:hover { border-color: var(--color-accent-2); }
+.auth :focus-visible { outline-color: var(--color-card-ink); }
+.auth .form-error { color: var(--color-card-ink); background: color-mix(in oklab, var(--color-error) 30%, var(--color-card)); border-radius: var(--radius-control); padding: var(--space-sm) var(--space-md); }
+.auth__ok { background: var(--color-card-tint); border-radius: var(--radius-control); padding: var(--space-sm) var(--space-md); font-weight: 700; margin-top: var(--space-sm); }
+.auth .actions { justify-content: space-between; }
+.auth__switch { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-card-line); font-weight: 500; }
+.auth__switch:empty { display: none; }
+
+@media (max-width: 60rem) {
+  .soon { grid-template-columns: minmax(0, 1fr); }
+  .soon .gets { grid-column: auto; }
+  .save-status { text-align: left; margin-top: 0; }
+}
+@media (max-width: 40rem) {
+  .topbar__actions [data-action="signout"] { display: none; }
+}
+#view-campaigns .plan__head .lead { margin-top: var(--space-sm); }
+#view-campaigns .plan__head .actions { justify-content: flex-end; margin: 0; }
