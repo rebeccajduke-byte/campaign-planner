@@ -25,7 +25,18 @@ const ITEM_SHAPE = `{
   }
 }`;
 
-function campaignPrompt(b) {
+function previousBlock(p) {
+  if (!p || !p.name) return "";
+  const titles = (p.titles || []).map((t) => `- ${t}`).join("\n");
+  return `
+This campaign follows on from an earlier one for the same business: "${p.name}"${p.bigIdea ? ` (${p.bigIdea})` : ""}.
+Posts in that campaign:
+${titles}
+Build on it: move the story forward, refer back where it helps, and don't repeat those ideas or titles.
+`;
+}
+
+function campaignPrompt(b, previous) {
   return `You are a senior marketing strategist. Plan a marketing campaign and return ONLY JSON.
 
 Business: ${b.business}
@@ -36,7 +47,7 @@ Start date: ${b.startDate}
 Duration: ${b.weeks} week(s)
 Channels: ${b.channels.join(", ")}
 Posts per week: about ${b.perWeek}
-
+${previousBlock(previous)}
 Rules:
 - Return exactly ${b.weeks * b.perWeek} items: ${b.perWeek} per week for ${b.weeks} week(s), spread across the channels on realistic days, all dates between the start date and the end of the campaign.
 - Build a story arc: tease and awareness first, then value and proof, then a clear push toward the goal at the end.
@@ -109,6 +120,16 @@ function cleanBrief(b = {}) {
   };
 }
 
+function cleanPrevious(p) {
+  if (!p || typeof p !== "object" || !p.name) return null;
+  const s = (v, n) => String(v ?? "").slice(0, n).trim();
+  return {
+    name: s(p.name, 200),
+    bigIdea: s(p.bigIdea, 600),
+    titles: (Array.isArray(p.titles) ? p.titles : []).slice(0, 40).map((t) => s(t, 160)),
+  };
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") { res.status(405).json({ error: "POST only" }); return; }
   const key = process.env.GEMINI_API_KEY;
@@ -119,7 +140,7 @@ export default async function handler(req, res) {
     if (!brief.business || !brief.brief) { res.status(400).json({ error: "Business name and brief are required." }); return; }
     const out = body.mode === "item"
       ? await callGemini(itemPrompt(brief, body.item || {}, body.campaign), key)
-      : await callGemini(campaignPrompt(brief), key);
+      : await callGemini(campaignPrompt(brief, cleanPrevious(body.previous)), key);
     res.status(200).json(out);
   } catch (e) {
     res.status(502).json({ error: e.message || "Generation failed" });
