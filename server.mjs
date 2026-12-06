@@ -18,7 +18,8 @@ const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascrip
 const PORT = process.env.PORT || 3000;
 
 http.createServer(async (req, res) => {
-  const url = new URL(req.url, "http://x");
+  let url;
+  try { url = new URL(req.url.replace(/^\/+/, "/"), "http://x"); } catch { res.statusCode = 400; return res.end("Bad request"); }
   if (url.pathname === "/api/generate") {
     let raw = "";
     for await (const chunk of req) raw += chunk;
@@ -35,5 +36,8 @@ http.createServer(async (req, res) => {
     const data = await readFile(path);
     res.setHeader("Content-Type", TYPES[extname(path)] || "application/octet-stream");
     res.end(data);
-  } catch { res.statusCode = 404; res.end("Not found"); }
-}).listen(PORT, () => console.log(`Campaign Planner running at http://localhost:${PORT}  (AI: ${process.env.GEMINI_API_KEY ? "Gemini" : "demo mode"})`));
+  } catch {
+    res.statusCode = 404;
+    try { res.setHeader("Content-Type", "text/html"); res.end(await readFile("public/404.html")); } catch { res.end("Not found"); }
+  }
+}).listen(PORT, () => console.log(`Monthful running at http://localhost:${PORT}  (AI: ${process.env.GEMINI_API_KEY ? "Gemini" : "demo mode"})`));

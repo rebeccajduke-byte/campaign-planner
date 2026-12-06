@@ -59,13 +59,14 @@ A small-business owner enters a brief (business, what they sell, target audience
 
 ## Design
 
-- Built with the **Hallmark** skill (`.claude/skills/hallmark`, from github.com/nutlope/hallmark).
-- Theme **Squeeze** (chosen by Rebecca over Halftone and Sticker after she found the first Solstice design too boxy and plain): rich green background, peach buttons, soft rounded tiles, Gabarito headings over Manrope, one warm-white card per page.
-- Homepage: Hallmark Narrative Workflow shape (hero with the real calendar, a big "16" figure band, 4 numbered steps as rounded tiles, one post on the warm-white card, who it's for, close, giant wordmark footer).
-- Planner always opens on a **blank brief**. "Show demo" fills the bakery example and loads the hand-written sample campaign. A saved campaign is offered with an "Open it" link, never shown automatically.
-- The signature element is the calendar: each week a rounded green tile, posts as warm-white chips you drag between days.
-- Before shipping any visual change run: `node .claude/skills/hallmark/scripts/sloplint.mjs public/app.css public/app.html --genre playful --scope app` (planner) and `node .claude/skills/hallmark/scripts/sloplint.mjs public/home.css public/index.html --genre playful` (homepage) and fix every FAIL.
-- Hallmark Floor rules that matter here: all colours and fonts through tokens; no `transition: all`; every control has `:focus-visible`; no tracked-caps labels; no invented numbers or testimonials.
+- **Redesigned Dec 6, 2026** (requested by Ben) with the taste-skill design rules: light green page ground (team feedback: white cards should stand out; was warm paper), stronger green and peach, hero post on a green stage, "in minutes." highlighted, Monthful green for buttons and bands, peach (the moon) as the highlight, Gabarito headings over Manrope. Replaces the all-green Hallmark "Squeeze" look; tokens live in `public/tokens.css` (the planner adds a tighter type scale in `tokens-app.css`).
+- Pages (round 3, Ben: "each tab opens its own page"): `index.html` (hero with a live post, the "16 posts" card with channel icon tiles, who it's for, a green "Plan your next campaign" card), `how-it-works.html` (the four steps as a swipeable carousel: tabs, arrows, arrow keys) and `example.html` (one example post with a working Copy button). The header menu links to these pages and "Sample campaign" opens `app.html?demo=1`; the current page is highlighted. All share `home.css`, `home.js` and the one-row footer. Core lines kept word for word. Swept with Hallmark's sloplint: 0 FAIL.
+- Planner: the brief is split into three numbered groups. After building, the plan opens on **Ready to post**: every post as a card with its copy and a one-click **Copy post** button (plus ad script and creative brief), grouped by week. Calendar and List tabs are unchanged in behaviour.
+- Sharing and polish (Dec 6): every page has share tags with an absolute `img/og.jpg` (1200x630, made from the hero), canonical URL, `apple-touch-icon.png`, and a branded `404.html` (Vercel serves it for unknown paths; links are root-absolute). `server.mjs` serves 404.html locally too. Re-make og.jpg if the hero changes.
+- `app.html?demo=1` opens the finished bakery sample straight away (used by "See a sample campaign" links).
+- Channel icons: `public/icons/` (real brand marks from the taste-skill icon set; Email and Blog are line glyphs). Product names and logos are trademarks of their owners (said in the footer).
+- Screenshots on the homepage (`public/img/brief.jpg`, `calendar.jpg`, `list.jpg` = Ready to post) were re-captured from the new planner. Re-capture if the planner's look changes. `editor.jpg` is the editor drawer (carousel step 3).
+- Rules kept: all colours and fonts through tokens; no `transition: all`; every control has `:focus-visible`; no tracked-caps labels; no invented numbers or testimonials.
 
 ## Ship it (the Day 10 pipeline: build → GitHub → Vercel)
 
