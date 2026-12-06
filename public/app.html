@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Planner | Monthful</title>
   <meta name="description" content="Turn a business brief into an editable marketing calendar with content ideas, ad scripts, copy and creative briefs.">
+  <meta name="theme-color" content="#eaf8ec">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Monthful">
+  <meta property="og:title" content="Monthful planner: a month of marketing, planned in minutes">
+  <meta property="og:description" content="Tell us about your business. Get a month of posts, dated and ready to paste.">
+  <meta property="og:url" content="https://monthful.vercel.app/app.html">
+  <meta property="og:image" content="https://monthful.vercel.app/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Monthful: a month of marketing, planned in minutes, next to a ready-to-post TikTok post">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://monthful.vercel.app/app.html">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="app.css">
@@ -13,12 +26,13 @@
   <header class="topbar">
     <div class="topbar__inner">
       <a class="wordmark" href="index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="46" rx="12" fill="none" stroke="currentColor" stroke-width="5"/><line x1="22" y1="6" x2="22" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="42" y1="6" x2="42" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle class="mark__moon" cx="32" cy="36" r="12"/></svg>Monthful</a>
+      <a class="topbar__home" href="index.html">Home</a>
       <p class="mode" id="mode" aria-live="polite"></p>
       <nav class="topbar__actions" aria-label="Campaign actions">
         <button class="btn btn--quiet" data-action="export" data-needs-plan hidden>Export CSV</button>
         <button class="btn btn--quiet" data-action="print" data-needs-plan hidden>Print</button>
         <button class="btn btn--quiet" data-action="next-month" data-needs-plan hidden>Plan next month</button>
-        <button class="btn btn--quiet" data-action="new" data-needs-plan hidden>New campaign</button>
+        <button class="btn btn--quiet btn--strong" data-action="new" data-needs-plan hidden>New campaign</button>
         <button class="btn btn--quiet" data-action="campaigns" data-auth="in" hidden>My campaigns</button>
         <button class="btn btn--quiet" data-action="signin" data-auth="out" hidden>Sign in</button>
         <button class="btn btn--quiet" data-action="signout" data-auth="in" hidden>Sign out</button>
@@ -31,14 +45,16 @@
     <section class="view view--brief container" id="view-brief" aria-labelledby="brief-title">
       <div class="brief__intro">
         <h1 id="brief-title">Let’s plan your campaign.</h1>
-        <p class="lead">Fill in the brief and get a dated calendar with copy and briefs for every post. Everything stays editable.</p>
+        <p class="lead">Tell us about your business. Get a month of posts, dated and ready to paste.</p>
+        <ol class="howto" aria-label="How it works">
+          <li><span>1</span><strong>Fill in the brief</strong></li>
+          <li><span>2</span><strong>Get your month of posts</strong></li>
+          <li><span>3</span><strong>Copy, paste, post</strong></li>
+        </ol>
         <div class="intro-actions">
-          <button class="btn btn--secondary" type="button" data-action="demo-example">Show demo</button>
-          <span class="small">See a finished sample campaign first.</span>
+          <button class="btn btn--secondary" type="button" data-action="demo-example">See a sample campaign</button>
+          
         </div>
-        <ul class="gets" aria-label="What you get">
-          <li>Dated calendar</li><li>Content ideas</li><li>Ready-to-post copy</li><li>Ad scripts</li><li>Creative briefs</li>
-        </ul>
         <div class="resume" id="resume" hidden>
           <p>Your last campaign, <strong id="resume-name"></strong>, <span id="resume-where">is saved in this browser.</span></p>
           <button type="button" class="link" data-action="resume">Open it</button>
@@ -46,7 +62,7 @@
       </div>
 
       <form class="card brief__form" id="brief-form" novalidate>
-        <h2>The brief</h2>
+        <div class="form-head"><h2>Your brief</h2><p class="small">Plain words are fine.</p></div>
         <div class="continuing" id="continuing" role="status" hidden>
           <p>Continuing from <strong id="continuing-name"></strong>. Your business details are filled in. Add the goal for this round.</p>
           <button type="button" class="link" data-action="fresh">Start fresh instead</button>
@@ -56,9 +72,10 @@
           <select id="f-reuse"><option value="">Choose a campaign</option></select>
           <p class="small">Fills in your business, audience and channels, and starts the day after that campaign ends.</p>
         </div>
+        <h3 class="group"><span>1</span>About your business</h3>
         <div class="field">
           <label for="f-business">Business name</label>
-          <input id="f-business" name="business" required autocomplete="organization" placeholder="Your business name">
+          <input id="f-business" name="business" required autocomplete="organization" placeholder="e.g. Hearth and Grain Bakery">
         </div>
         <div class="field">
           <label for="f-brief">What you sell and what makes it different</label>
@@ -68,9 +85,10 @@
           <label for="f-audience">Target audience</label>
           <textarea id="f-audience" name="audience" rows="2" required placeholder="Who are you trying to reach?"></textarea>
         </div>
+        <h3 class="group"><span>2</span>Your campaign</h3>
         <div class="field">
           <label for="f-goal">Campaign goal</label>
-          <input id="f-goal" name="goal" required placeholder="What should this campaign achieve?">
+          <input id="f-goal" name="goal" required placeholder="e.g. 50 bookings for our spring menu">
         </div>
         <div class="field-row">
           <div class="field">
@@ -86,21 +104,22 @@
             </div>
           </div>
           <div class="field">
-            <span class="label" id="l-per">Pieces per week</span>
+            <span class="label" id="l-per">Posts per week</span>
             <div class="stepper" role="group" aria-labelledby="l-per">
-              <button type="button" class="stepper__btn" data-step="perWeek" data-dir="-1" aria-label="Fewer pieces">−</button>
+              <button type="button" class="stepper__btn" data-step="perWeek" data-dir="-1" aria-label="Fewer posts">−</button>
               <output id="o-per" class="num">4</output>
-              <button type="button" class="stepper__btn" data-step="perWeek" data-dir="1" aria-label="More pieces">+</button>
+              <button type="button" class="stepper__btn" data-step="perWeek" data-dir="1" aria-label="More posts">+</button>
             </div>
           </div>
         </div>
+        <h3 class="group"><span>3</span>Where you post</h3>
         <fieldset class="field">
-          <legend>Channels</legend>
+          <legend class="visually-hidden">Channels</legend>
           <div class="chips" id="channels"></div>
         </fieldset>
         <p class="form-error" id="form-error" role="alert" hidden></p>
         <div class="actions">
-          <button class="btn" type="submit">Build my calendar</button>
+          <button class="btn btn--big" type="submit">Build my campaign <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="small">Ready in about a minute.</span>
         </div>
       </form>
     </section>
@@ -108,8 +127,8 @@
     <!-- Loading -->
     <section class="view container" id="view-loading" hidden aria-busy="true" aria-labelledby="loading-title">
       <div class="plan__head">
-        <h1 id="loading-title">Drafting your calendar</h1>
-        <p class="lead" id="loading-note">Planning the arc, dating every piece and writing the copy. This usually takes 20 to 60 seconds.</p>
+        <h1 id="loading-title">Writing your campaign</h1>
+        <p class="lead" id="loading-note">Planning the arc, dating every post and writing the copy. This usually takes 20 to 60 seconds.</p>
       </div>
       <div class="skeleton" aria-hidden="true">
         <div class="skeleton__week"></div><div class="skeleton__week"></div><div class="skeleton__week"></div>
@@ -163,7 +182,8 @@
 
       <div class="toolbar">
         <div class="tabs" role="tablist" aria-label="View">
-          <button role="tab" id="tab-cal" aria-controls="panel-cal" aria-selected="true" data-tab="cal">Calendar</button>
+          <button role="tab" id="tab-posts" aria-controls="panel-posts" aria-selected="true" data-tab="posts">Ready to post</button>
+          <button role="tab" id="tab-cal" aria-controls="panel-cal" aria-selected="false" tabindex="-1" data-tab="cal">Calendar</button>
           <button role="tab" id="tab-list" aria-controls="panel-list" aria-selected="false" tabindex="-1" data-tab="list">List</button>
         </div>
         <div class="filters" id="filters" aria-label="Filter by channel"></div>
@@ -171,7 +191,8 @@
         <p class="save-status small" id="save-status" aria-live="polite"></p>
       </div>
 
-      <div role="tabpanel" id="panel-cal" aria-labelledby="tab-cal" class="calendar" tabindex="0"></div>
+      <div role="tabpanel" id="panel-posts" aria-labelledby="tab-posts" class="posts"></div>
+      <div role="tabpanel" id="panel-cal" aria-labelledby="tab-cal" class="calendar" tabindex="0" hidden></div>
       <div role="tabpanel" id="panel-list" aria-labelledby="tab-list" hidden>
         <div class="table-wrap">
           <table class="table">
@@ -186,7 +207,7 @@
   <!-- Editor drawer -->
   <aside class="drawer" id="drawer" aria-labelledby="drawer-title" hidden>
     <div class="drawer__head">
-      <h2 id="drawer-title">Edit piece</h2>
+      <h2 id="drawer-title">Edit post</h2>
       <button class="icon-btn" data-action="close" aria-label="Close editor">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
@@ -205,7 +226,7 @@
       </div>
       <div class="field">
         <div class="label-row"><label for="i-script">Ad script</label><button type="button" class="link" data-copy="adScript">Copy text</button></div>
-        <textarea id="i-script" name="adScript" rows="5" placeholder="No script for this format. Write one or rewrite the piece as a video."></textarea>
+        <textarea id="i-script" name="adScript" rows="5" placeholder="No script for this format. Write one or rewrite the post as a video."></textarea>
       </div>
       <fieldset class="brief-box">
         <legend>Creative brief</legend>
@@ -226,7 +247,7 @@
         <p class="small" id="rewrite-status" aria-live="polite"></p>
       </div>
       <div class="drawer__foot">
-        <button type="button" class="btn btn--danger" data-action="delete">Delete piece</button>
+        <button type="button" class="btn btn--danger" data-action="delete">Delete post</button>
         <p class="small">Changes save as you type.</p>
       </div>
     </form>

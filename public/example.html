@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example post | Monthful</title>
+  <meta name="description" content="One post from the Monthful bakery demo: the copy, the ad script and the creative brief, ready to use.">
+  <meta name="theme-color" content="#eaf8ec">
+  <link rel="preload" href="fonts/gabarito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Monthful">
+  <meta property="og:title" content="A real Monthful post: copy, ad script and creative brief">
+  <meta property="og:description" content="See one post exactly as Monthful writes it, with a one-click Copy button.">
+  <meta property="og:url" content="https://monthful.vercel.app/example.html">
+  <meta property="og:image" content="https://monthful.vercel.app/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Monthful: a month of marketing, planned in minutes, next to a ready-to-post TikTok post">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://monthful.vercel.app/example.html">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="brand" href="index.html" aria-label="Monthful home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="46" rx="12" fill="none" stroke="currentColor" stroke-width="5"/><line x1="22" y1="6" x2="22" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="42" y1="6" x2="42" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle class="mark__moon" cx="32" cy="36" r="12"/></svg>Monthful</a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="how-it-works.html">How it works</a>
+        <a href="example.html" aria-current="page">Example post</a>
+        <a href="app.html?demo=1">Sample campaign</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="nav__signin" href="app.html#signin">Sign in</a>
+        <a class="btn btn--primary" href="app.html">Plan my campaign</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="example example--page" id="example" aria-labelledby="ex-title">
+      <div class="container example__inner">
+        <div class="example__intro">
+          <h1 id="ex-title">Every post comes ready to make.</h1>
+          <p>Here’s one post from the bakery demo, exactly as the planner writes it. Try the button.</p>
+        </div>
+        <div class="hero__stage"><article class="post">
+          <p class="post__ch"><img src="icons/tiktok.svg" alt="" width="28" height="28">TikTok, short video</p>
+          <h3>What 18 hours of sourdough looks like</h3>
+          <dl class="post__rows">
+            <div class="post__copyrow"><dt>Copy</dt><dd id="ex-copy">Eighteen hours, one loaf. This is why we don’t rush it. Coming soon to Elm Street.</dd></div>
+            <div><dt>Ad script</dt><dd>Hook on the 18 hours, time-lapse of the bake, then the slice with steam rising.</dd></div>
+            <div><dt>Creative brief</dt><dd>Fixed camera on the bench, warm light. Vertical video, 15 seconds.</dd></div>
+          </dl>
+          <div class="post__actions">
+            <button class="btn btn--primary" type="button" data-copy-target="ex-copy">Copy post</button>
+            <span class="post__status" role="status" aria-live="polite"></span>
+          </div>
+        </article></div>
+      </div>
+    </section>
+    <section class="close" aria-labelledby="close-title">
+      <div class="container">
+        <div class="close__card">
+          <div class="close__text">
+            <h2 id="close-title">Plan your next campaign today.</h2>
+            <p class="close__soon"><strong>Coming soon for account holders:</strong> clicks, reach and engagement for every post. <a href="app.html#signup">Create a free account</a></p>
+          </div>
+          <div class="close__actions">
+            <a class="btn btn--accent btn--big" href="app.html">Plan my campaign</a>
+            <a class="close__alt" href="app.html?demo=1">See a sample first</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot__inner">
+      <a class="brand brand--sm" href="index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="46" rx="12" fill="none" stroke="currentColor" stroke-width="5"/><line x1="22" y1="6" x2="22" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="42" y1="6" x2="42" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle class="mark__moon" cx="32" cy="36" r="12"/></svg>Monthful</a>
+      <nav class="foot__links" aria-label="Footer">
+        <a href="app.html">Open the planner</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="example.html">Example post</a>
+        <a href="app.html#signup">Create an account</a>
+        <a href="app.html#signin">Sign in</a>
+      </nav>
+      <p class="foot__legal">© 2026 Monthful. Product names and logos are trademarks of their owners.</p>
+    </div>
+  </footer>
+
+  <script src="home.js"></script>
+</body>
+</html>

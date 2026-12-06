@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works | Monthful</title>
+  <meta name="description" content="Four steps from a short brief to a month of social media posts, dated, written and ready to paste.">
+  <meta name="theme-color" content="#eaf8ec">
+  <link rel="preload" href="fonts/gabarito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Monthful">
+  <meta property="og:title" content="How Monthful works: four steps from brief to a finished month">
+  <meta property="og:description" content="Write a short brief and get a month of social posts: dated, written, editable and ready to paste.">
+  <meta property="og:url" content="https://monthful.vercel.app/how-it-works.html">
+  <meta property="og:image" content="https://monthful.vercel.app/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Monthful: a month of marketing, planned in minutes, next to a ready-to-post TikTok post">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://monthful.vercel.app/how-it-works.html">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="brand" href="index.html" aria-label="Monthful home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="46" rx="12" fill="none" stroke="currentColor" stroke-width="5"/><line x1="22" y1="6" x2="22" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="42" y1="6" x2="42" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle class="mark__moon" cx="32" cy="36" r="12"/></svg>Monthful</a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="how-it-works.html" aria-current="page">How it works</a>
+        <a href="example.html">Example post</a>
+        <a href="app.html?demo=1">Sample campaign</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="nav__signin" href="app.html#signin">Sign in</a>
+        <a class="btn btn--primary" href="app.html">Plan my campaign</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="how how--page" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="how__head">
+          <h1 id="how-title">Four steps from brief to a finished month.</h1>
+          <div class="how__nav">
+            <button class="arrow" type="button" data-dir="-1" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="arrow" type="button" data-dir="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="steps-tabs" role="tablist" aria-label="Steps">
+          <button role="tab" aria-selected="true" data-go="0">1. Write the brief</button>
+          <button role="tab" aria-selected="false" data-go="1">2. Get the calendar</button>
+          <button role="tab" aria-selected="false" data-go="2">3. Shape every post</button>
+          <button role="tab" aria-selected="false" data-go="3">4. Copy and post</button>
+        </div>
+        <ol class="slides" id="slides" tabindex="0" aria-label="How it works">
+          <li class="slide">
+            <div class="slide__text"><h3>Write the brief</h3><p>Your business, who you want to reach, the goal and how long you have. Pick the channels you actually use.</p></div>
+            <img src="img/brief.jpg" width="1290" height="968" alt="The brief form, filled in for a bakery opening a second location.">
+          </li>
+          <li class="slide">
+            <div class="slide__text"><h3>Get the calendar</h3><p>The AI plans the story of your campaign, then dates every post across your channels so it builds week by week.</p></div>
+            <img src="img/calendar.jpg" width="1240" height="930" alt="The calendar: four weekly phases and dated posts for each channel.">
+          </li>
+          <li class="slide">
+            <div class="slide__text"><h3>Shape every post</h3><p>Drag posts to new days. Edit any line. Ask the AI to rewrite one post: funnier, shorter, or as a video.</p></div>
+            <img src="img/editor.jpg" width="1240" height="930" alt="One post open in the editor, with its copy, ad script and a Rewrite with AI box.">
+          </li>
+          <li class="slide">
+            <div class="slide__text"><h3>Copy and post</h3><p>One click copies a post, ready to paste into your account. Or export the month to a spreadsheet for your team.</p></div>
+            <img src="img/list.jpg" width="1240" height="930" alt="Ready to post: each post with its copy and a Copy post button.">
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="close" aria-labelledby="close-title">
+      <div class="container">
+        <div class="close__card">
+          <div class="close__text">
+            <h2 id="close-title">Plan your next campaign today.</h2>
+            <p class="close__soon"><strong>Coming soon for account holders:</strong> clicks, reach and engagement for every post. <a href="app.html#signup">Create a free account</a></p>
+          </div>
+          <div class="close__actions">
+            <a class="btn btn--accent btn--big" href="app.html">Plan my campaign</a>
+            <a class="close__alt" href="app.html?demo=1">See a sample first</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot__inner">
+      <a class="brand brand--sm" href="index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="46" rx="12" fill="none" stroke="currentColor" stroke-width="5"/><line x1="22" y1="6" x2="22" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="42" y1="6" x2="42" y2="17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle class="mark__moon" cx="32" cy="36" r="12"/></svg>Monthful</a>
+      <nav class="foot__links" aria-label="Footer">
+        <a href="app.html">Open the planner</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="example.html">Example post</a>
+        <a href="app.html#signup">Create an account</a>
+        <a href="app.html#signin">Sign in</a>
+      </nav>
+      <p class="foot__legal">© 2026 Monthful. Product names and logos are trademarks of their owners.</p>
+    </div>
+  </footer>
+
+  <script src="home.js"></script>
+</body>
+</html>

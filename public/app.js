@@ -3,6 +3,8 @@
   const CHANNELS = ["Instagram", "Facebook", "TikTok", "LinkedIn", "Email", "Google Ads", "YouTube", "Blog"];
   const DEFAULT_CHANNELS = ["Instagram", "Facebook", "Email"];
   const STORE = "campaign-planner:v1";
+  const ICONS = { Instagram: "instagram", Facebook: "facebook", TikTok: "tiktok", LinkedIn: "linkedin", Email: "email", "Google Ads": "google-ads", YouTube: "youtube", Blog: "blog" };
+  const icon = (ch, size = 20) => ICONS[ch] ? `<img class="ch-ic" src="icons/${ICONS[ch]}.svg" alt="" width="${size}" height="${size}">` : `<span class="ch-ic ch-ic--none" aria-hidden="true"></span>`;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -33,7 +35,7 @@
   // ---------- Brief form ----------
   function renderChannels(selected) {
     $("#channels").innerHTML = CHANNELS.map((c) =>
-      `<label class="chip"><input type="checkbox" name="channels" value="${c}" ${selected.includes(c) ? "checked" : ""}><span>${c}</span></label>`).join("");
+      `<label class="chip"><input type="checkbox" name="channels" value="${c}" ${selected.includes(c) ? "checked" : ""}><span>${icon(c, 18)}${c}</span></label>`).join("");
   }
   function setStep(key, val) {
     const lim = key === "weeks" ? [1, 12] : [1, 7];
@@ -91,7 +93,7 @@
     show("loading");
     $("#loading-note").textContent = forceDemo
       ? "Building demo content from your brief."
-      : "Planning the arc, dating every piece and writing the copy. This usually takes 20 to 60 seconds.";
+      : "Planning the arc, dating every post and writing the copy. This usually takes 20 to 60 seconds.";
     let campaign;
     try {
       if (forceDemo || aiAvailable === false) throw Object.assign(new Error("demo"), { demo: true });
@@ -125,7 +127,7 @@
       date: /^\d{4}-\d{2}-\d{2}$/.test(it.date) ? it.date : state.brief.startDate,
       channel: it.channel || state.brief.channels[0],
       format: it.format || "Post",
-      title: it.title || "Untitled piece",
+      title: it.title || "Untitled post",
       idea: it.idea || "",
       copy: it.copy || "",
       adScript: it.adScript || "",
@@ -142,8 +144,8 @@
     $$("[data-bind]").forEach((el) => (el.textContent = c[el.dataset.bind] || ""));
     $("#phases").innerHTML = c.phases.map((p) => `<li><span class="small">${esc(p.weeks || "")}</span><h3>${esc(p.name || "")}</h3><p>${esc(p.focus || "")}</p></li>`).join("");
     const chans = [...new Set([...state.brief.channels, ...c.items.map((i) => i.channel)])];
-    $("#filters").innerHTML = chans.map((ch) => `<label class="chip"><input type="checkbox" value="${esc(ch)}" ${filter.has(ch) ? "checked" : ""}><span>${esc(ch)}</span></label>`).join("");
-    renderCalendar(); renderList();
+    $("#filters").innerHTML = chans.map((ch) => `<label class="chip"><input type="checkbox" value="${esc(ch)}" ${filter.has(ch) ? "checked" : ""}><span>${icon(ch, 16)}${esc(ch)}</span></label>`).join("");
+    renderCalendar(); renderList(); selectTab("posts");
   }
   function renderCalendar() {
     const c = state.campaign, b = state.brief;
@@ -162,20 +164,20 @@
         const out = day < b.startDate || day > end;
         const pieces = (byDate[day] || []).sort((a, z) => a.channel.localeCompare(z.channel));
         html += `<div class="day${out ? " day--out" : ""}${day === today ? " day--today" : ""}" data-date="${day}">
-          <div class="day__top"><span class="day__num">${fmt(day, { weekday: "short", day: "numeric" })}</span><button class="day__add" data-add="${day}" aria-label="Add a piece on ${fmt(day, { weekday: "long", month: "long", day: "numeric" })}">+</button></div>
+          <div class="day__top"><span class="day__num">${fmt(day, { weekday: "short", day: "numeric" })}</span><button class="day__add" data-add="${day}" aria-label="Add a post on ${fmt(day, { weekday: "long", month: "long", day: "numeric" })}">+</button></div>
           ${pieces.map(pieceHTML).join("")}
         </div>`;
       }
       html += `</div></section>`;
     }
-    if (!c.items.length) html = `<div class="empty well"><h2>No pieces yet</h2><p>Use the + on any day to add one, or start a new campaign.</p></div>` + html;
+    if (!c.items.length) html = `<div class="empty well"><h2>No posts yet</h2><p>Use the + on any day to add one, or start a new campaign.</p></div>` + html;
     $("#panel-cal").innerHTML = html;
     const n = c.items.filter(visible).length;
-    $("#count").textContent = `${n} ${n === 1 ? "piece" : "pieces"}`;
+    $("#count").textContent = `${n} ${n === 1 ? "post" : "posts"}`;
   }
   function pieceHTML(it) {
     return `<button class="piece${it.id === activeId ? " is-active" : ""}" draggable="true" data-id="${it.id}" data-ch="${channelIndex(it.channel)}">
-      <span class="piece__channel">${esc(it.channel)}, ${esc(it.format)}</span>
+      <span class="piece__channel">${icon(it.channel, 16)}${esc(it.channel)}, ${esc(it.format)}</span>
       <span class="piece__title">${esc(it.title)}</span></button>`;
   }
   function renderList() {
@@ -183,6 +185,43 @@
     $("#list-body").innerHTML = rows.length
       ? rows.map((it) => `<tr data-id="${it.id}" tabindex="0"><td>${fmt(it.date, { weekday: "short", month: "short", day: "numeric" })}</td><td>${esc(it.channel)}</td><td>${esc(it.format)}</td><td>${esc(it.title)}</td><td>${esc(it.idea)}</td></tr>`).join("")
       : `<tr><td colspan="5">Nothing matches this filter.</td></tr>`;
+    renderPosts();
+  }
+  // "Ready to post": every post as a card with its copy and a one-click Copy button, grouped by week.
+  function renderPosts() {
+    const b = state.brief, start = mondayOf(b.startDate);
+    const rows = [...state.campaign.items].filter(visible).sort((a, z) => a.date.localeCompare(z.date) || a.channel.localeCompare(z.channel));
+    if (!rows.length) { $("#panel-posts").innerHTML = `<div class="empty well"><h2>Nothing to show</h2><p>No posts match this filter. Clear the channel filter, or add a post from the calendar.</p></div>`; return; }
+    const weeks = groupBy(rows.map((r) => ({ ...r, wk: Math.floor(daysBetween(start, r.date) / 7) })), "wk");
+    $("#panel-posts").innerHTML = Object.keys(weeks).sort((a, z) => a - z).map((w) => {
+      const ws = addDays(start, w * 7), we = addDays(ws, 6);
+      return `<section class="pweek" aria-label="Week ${+w + 1}"><div class="pweek__head"><h2>Week ${+w + 1}</h2><span class="small">${fmt(ws, { month: "short", day: "numeric" })} to ${fmt(we, { month: "short", day: "numeric" })}</span></div><div class="pgrid">${weeks[w].map(postCard).join("")}</div></section>`;
+    }).join("");
+  }
+  function postCard(it) {
+    const script = it.adScript ? `<details class="pcard__more"><summary>Ad script</summary><p>${esc(it.adScript)}</p><button type="button" class="link" data-copy-item="${it.id}" data-field="adScript">Copy script</button></details>` : "";
+    const cb = it.creativeBrief || {};
+    const brief = cb.visuals || cb.keyMessage ? `<details class="pcard__more"><summary>Creative brief</summary><dl>${[["Key message", cb.keyMessage], ["Visuals", cb.visuals], ["Call to action", cb.cta], ["Deliverables", cb.deliverables]].filter((x) => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></details>` : "";
+    return `<article class="pcard" data-id="${it.id}">
+      <header class="pcard__head">${icon(it.channel, 28)}<div><strong>${esc(it.channel)}</strong><span>${esc(it.format)} · ${fmt(it.date, { weekday: "short", month: "short", day: "numeric" })}</span></div></header>
+      <h3>${esc(it.title)}</h3>
+      <p class="pcard__copy">${it.copy ? esc(it.copy) : `<em>No copy yet. Edit this post or rewrite it with AI.</em>`}</p>
+      ${script}${brief}
+      <div class="pcard__actions">
+        <button type="button" class="btn btn--sm" data-copy-item="${it.id}" data-field="copy" ${it.copy ? "" : "disabled"}><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy post</span></button>
+        <button type="button" class="btn btn--secondary btn--sm" data-edit="${it.id}">Edit</button>
+      </div>
+    </article>`;
+  }
+  function copyItem(btn) {
+    const it = state.campaign.items.find((i) => i.id === btn.dataset.copyItem);
+    if (!it) return;
+    const text = it[btn.dataset.field] || "";
+    const label = btn.querySelector("span");
+    navigator.clipboard?.writeText(text).then(() => {
+      toast(btn.dataset.field === "copy" ? `Copied. Paste it into ${it.channel}.` : "Script copied.");
+      if (label) { label.textContent = "Copied"; btn.classList.add("is-done"); setTimeout(() => { label.textContent = "Copy post"; btn.classList.remove("is-done"); }, 2000); }
+    }, () => toast("Your browser blocked copying. Open the post and copy the text by hand."));
   }
 
   // ---------- Drawer ----------
@@ -219,7 +258,7 @@
     if (!it) return;
     const note = $("#i-note").value.trim();
     const btn = $("[data-action=rewrite]"); btn.setAttribute("aria-busy", "true"); btn.disabled = true;
-    $("#rewrite-status").textContent = "Rewriting this piece.";
+    $("#rewrite-status").textContent = "Rewriting this post.";
     try {
       let fresh;
       if (aiAvailable === false) fresh = window.CampaignDemo.rewrite(state.brief, it, note);
@@ -246,7 +285,7 @@
     toast(`Deleted "${lastDeleted.item.title}"`, true);
   }
   function addOn(date) {
-    const it = normalize({ items: [{ date, channel: state.brief.channels[0], format: "Post", title: "New piece" }] }).items[0];
+    const it = normalize({ items: [{ date, channel: state.brief.channels[0], format: "Post", title: "New post" }] }).items[0];
     state.campaign.items.push(it); save();
     renderCalendar(); renderList(); openItem(it.id);
   }
@@ -285,8 +324,10 @@
 
   // ---------- Events ----------
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-action],[data-step],[data-add],.piece,tr[data-id],[data-copy],[role=tab]");
+    const t = e.target.closest("[data-action],[data-step],[data-add],.piece,tr[data-id],[data-copy],[data-copy-item],[data-edit],[role=tab]");
     if (!t) return;
+    if (t.matches("[data-copy-item]")) return copyItem(t);
+    if (t.matches("[data-edit]")) return openItem(t.dataset.edit);
     if (t.matches("[data-step]")) return setStep(t.dataset.step, steps[t.dataset.step] + +t.dataset.dir);
     if (t.matches("[data-add]")) return addOn(t.dataset.add);
     if (t.matches(".piece, tr[data-id]")) return openItem(t.dataset.id);
@@ -336,11 +377,13 @@
 
   function selectTab(tab) {
     $$("[role=tab]").forEach((t) => { const on = t.dataset.tab === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
-    $("#panel-cal").hidden = tab !== "cal"; $("#panel-list").hidden = tab !== "list";
+    $("#panel-posts").hidden = tab !== "posts"; $("#panel-cal").hidden = tab !== "cal"; $("#panel-list").hidden = tab !== "list";
   }
   $(".tabs").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const next = $("[role=tab][aria-selected=false]"); selectTab(next.dataset.tab); next.focus();
+    const tabs = $$("[role=tab]"), i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+    const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    selectTab(next.dataset.tab); next.focus();
   });
 
   // Drag and drop between days
@@ -434,4 +477,9 @@
 
   openBrief();
   setMode();
+  // Links such as app.html?demo=1 open the finished sample campaign straight away.
+  if (new URLSearchParams(location.search).has("demo")) {
+    history.replaceState(null, "", location.pathname + location.hash);
+    const ex = { ...EXAMPLE, startDate: nextMonday() }; fillForm(ex); generate(ex, true);
+  }
 })();
